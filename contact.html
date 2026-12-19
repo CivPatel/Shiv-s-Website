@@ -1,59 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact | Shiv Patel</title>
-  <meta name="description" content="Contact Shiv Patel about full-stack engineering and Flutter development roles. Find his email, résumé, and professional profiles.">
-  <meta name="theme-color" content="#0b0d10">
-  <link rel="canonical" href="https://shivpatel.fyi/contact.html">
-  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shiv Patel - Contact</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="mediaqueries.css">
-  <script src="script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mediaqueries.css" />
 </head>
-<body id="top" class="standalone">
-  <a href="#main" class="skip-link">Skip to content</a>
+<body class="theme-dark">
   <header class="topbar">
-    <div class="container navbar">
-      <a class="brand" href="index.html" aria-label="Shiv Patel home">
-        <img src="./assets/mark.svg" width="32" height="32" alt="">Shiv Patel
-      </a>
-      <nav id="navigation" aria-label="Main">
-        <a href="index.html#experience">Experience</a>
-        <a href="work.html">Projects</a>
-        <a href="index.html#about">About</a>
-        <a href="contact.html" aria-current="page">Contact</a>
-      </nav>
-      <a class="btn resume" href="./assets/ShivPatel.pdf" target="_blank" rel="noopener">Résumé <span class="arrow" aria-hidden="true">↗</span></a>
-      <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
-      </button>
-    </div>
+    <a class="logo" href="index.html" aria-label="About">
+      <span class="w-mark"></span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="index.html">About</a>
+      <a href="work.html">Work</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <time id="clock" class="clock" aria-label="Local time"></time>
   </header>
-  <main id="main" class="hero">
-    <div class="container hero-grid">
-      <div class="intro">
-        <h1 class="page-title">Get in touch<span>.</span></h1>
-        <p class="lead">I'm based in Hammond, Louisiana, and open to full-stack and Flutter development roles. Email is the best way to reach me.</p>
-        <a class="email" href="mailto:pshiv4255@gmail.com">pshiv4255@gmail.com <span class="arrow" aria-hidden="true">↗</span></a>
-        <div class="links">
-          <a href="https://www.linkedin.com/in/shiivpatell/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/CivPatel" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="work.html">Projects <span aria-hidden="true">→</span></a>
-        </div>
+
+  <main>
+    <section class="container section reveal">
+      <h1 class="display center">Contact</h1>
+      <p class="muted center">Email is best - I’m always open to internships, collaborations, and freelance work.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:pshiv4255@gmail.com">Email</a>
+        <a class="btn" href="https://www.linkedin.com/in/shiivpatell/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/CivPatel" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="./assets/ShivPatel.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
-      <div class="portrait">
-        <img src="./assets/pic.jpg" width="1412" height="1532" alt="Shiv Patel in the mountains at sunset">
-      </div>
-    </div>
+    </section>
   </main>
-  <footer class="container sitefoot">
-    <span>© 2026 Shiv Patel</span>
-    <a href="index.html">Back to home →</a>
+
+  <footer class="sitefoot">
+    <p>© 2026 Shiv Patel</p>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

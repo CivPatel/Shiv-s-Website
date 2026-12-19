@@ -1,83 +1,46 @@
-@media (max-width: 1050px) {
-  :root { --gutter: 5vw }
-  .tools { gap: 20px }
-  .tools li { font-size: 16px; gap: 7px }
-  .tools svg { width: 23px; height: 23px }
-  .hero-grid { grid-template-columns: 1.4fr 1fr }
-  .portrait { aspect-ratio: 4/5 }
-  .expertise { column-gap: 5% }
-  .expertise article { padding-left: 0 }
-  .expertise article > svg { position: static; margin-bottom: 12px }
-  .about { gap: 5% }
-  .education { padding-left: 9% }
+/* =======================================================================
+   Responsive - mobile-first refinements
+   ======================================================================= */
+
+/* Tablet / small laptop */
+@media (max-width: 960px){
+  .cap-grid{ grid-template-columns:repeat(2,1fr) }
+  .spotlight{ grid-template-columns:1fr }
+  .spotlight-media{ min-height:240px; aspect-ratio:16/10 }
+  .work-card{ grid-template-columns:220px 1fr }
+  .about{ grid-template-columns:220px 1fr }
+  .hero-grid{ grid-template-columns:1fr; gap:14px; max-width:640px }
 }
-@media (max-width: 900px) {
-  :root { --header: 70px }
-  nav { gap: 18px }
-  nav a { font-size: 14px }
-  .hero h1 { font-size: 8.7vw }
-  .role { font-size: 2.9vw }
-  .lead { font-size: 16px }
-  .btn { padding-inline: 17px; font-size: 14px }
-  .tools { justify-content: center; column-gap: 34px; padding-block: 25px }
-  .portrait { width: 96%; margin-right: 10px }
-  .portrait::after { inset: 10px -10px -10px 10px }
-  .case { grid-template-columns: 1fr 1.3fr; gap: 5% }
+
+/* Large phone */
+@media (max-width: 680px){
+  :root{ --radius:14px }
+
+  .topnav{ display:none }                 /* keep header clean on mobile */
+  .topbar{ height:58px }
+
+  .hero{ min-height:auto; padding-block:44px 56px }
+  .hero-name{ font-size:clamp(52px,20vw,96px) }
+  .signal{ height:64px }
+  .scroll-hint{ display:none }
+
+  .cap-grid{ grid-template-columns:1fr }
+
+  .work-card{ grid-template-columns:1fr; gap:16px }
+  .work-thumb{ aspect-ratio:16/10 }
+
+  .about{ grid-template-columns:1fr; gap:24px }
+  .about-pic{ max-width:220px }
+  .stack-block{ flex-direction:column; gap:10px }
+  .stack-label{ padding-top:0 }
+
+  .foot-inner{ justify-content:center; text-align:center }
 }
-@media (max-width: 760px) {
-  :root { --gutter: max(20px, 6vw); --header: 66px; --space: 60px }
-  .navbar { flex-wrap: wrap; gap: 0 12px }
-  .brand { font-size: 20px; gap: 8px }
-  .brand img { width: 28px; height: 28px }
-  .btn.resume { margin-left: auto; padding: 8px 12px; font-size: 13px; min-height: 38px }
-  .menu { margin-right: -8px }
-  nav { order: 3; width: 100%; justify-content: space-between; gap: 6px; padding: 12px 0 }
-  .has-menu nav { display: none }
-  .has-menu nav.open { display: flex; flex-direction: column; align-items: stretch; padding-block: 4px 18px }
-  .has-menu nav.open a { padding: 10px 4px; font-size: 16px }
-  .has-menu .navbar { padding-block: 13px }
-  .hero-grid { grid-template-columns: 1fr; gap: 46px; padding-block: 54px 62px }
-  .hero h1 { font-size: clamp(60px, 15vw, 96px) }
-  .status { font-size: 13px; margin-bottom: 24px }
-  .role { font-size: clamp(21px, 5.6vw, 32px); margin-top: 12px }
-  .lead { margin-top: 20px; max-width: 55ch }
-  .actions { gap: 10px; margin-top: 26px }
-  .actions .btn { gap: 9px; min-height: 48px }
-  .portrait { width: min(100% - 10px, 480px); justify-self: center; margin: 0 10px 0 0; aspect-ratio: 1.22; border-radius: 18px }
-  .portrait img { object-position: center 41% }
-  .portrait::before { inset: -40% -46% }
-  .tools { gap: 18px 26px }
-  .tools li { font-size: 15px }
-  .section-head { margin-bottom: 32px; gap: 13px; flex-wrap: wrap }
-  .date { font-size: 14px }
-  .expertise, .project-grid, .about, .case { grid-template-columns: 1fr; gap: 38px }
-  .expertise { gap: 26px }
-  .expertise article { padding-top: 23px }
-  .expertise article > svg { position: absolute; top: 23px; height: 25px; width: 25px }
-  .expertise h3 { padding-left: 36px; min-height: 25px }
-  .project h3 { margin-top: 18px }
-  .education { padding: 30px 0 0; border: 0; border-top: 1px solid var(--line) }
-  .links { gap: 21px; flex-wrap: wrap }
-  .links a { font-size: 14px }
-  .sitefoot { font-size: 13px; padding-block: 24px }
-  .page-intro { padding-bottom: 40px }
-  .case { padding-block: 42px; gap: 26px }
-  .case img, .case-visual { max-width: 500px }
-}
-@media (max-width: 420px) {
-  .actions .btn { font-size: 13px; padding-inline: 12px; gap: 7px }
-  .email { font-size: 6.5vw; gap: 8px }
-  .tools { column-gap: 18px }
-  .tools li { font-size: 14px }
-  .tools svg { width: 21px; height: 21px }
-}
-@media (max-width: 360px) {
-  .actions .btn { width: 100% }
-  .brand { font-size: 18px }
-  .brand img { width: 23px }
-  .links { gap: 13px }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto }
-  *, *::before, *::after { transition: none !important }
+
+/* Small phone */
+@media (max-width: 400px){
+  .status{ font-size:11.5px; gap:7px }
+  .cta{ gap:9px }
+  .btn{ padding:11px 15px }
+  .contact-links{ flex-wrap:wrap }
 }

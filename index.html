@@ -1,171 +1,322 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shiv Patel | Full-Stack &amp; Flutter Developer</title>
-  <meta name="description" content="Shiv Patel builds full-stack web applications and maintains production Flutter apps for Android and iOS. Explore his experience, projects, and résumé.">
-  <meta name="theme-color" content="#0b0d10">
-  <meta property="og:title" content="Shiv Patel | Full-Stack &amp; Flutter Developer">
-  <meta property="og:description" content="Web applications, REST APIs, and production Flutter apps for Android and iOS.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://shivpatel.fyi/">
-  <meta property="og:image" content="https://shivpatel.fyi/assets/pic.jpg">
-  <link rel="canonical" href="https://shivpatel.fyi/">
-  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shiv Patel - Fullstack Developer & AI/ML</title>
+  <meta name="description" content="Shiv Patel - fullstack developer and AI/ML engineer. I design clean interfaces and build the reliable systems behind them, from real-time signal pipelines to web platforms." />
+  <meta name="theme-color" content="#08090b" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Shiv Patel - Fullstack Developer & AI/ML" />
+  <meta property="og:description" content="Clean interfaces, reliable systems. Selected work and projects." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shivpatel.online" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="mediaqueries.css">
-  <script src="script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mediaqueries.css" />
 </head>
-<body id="top">
-  <a href="#main" class="skip-link">Skip to content</a>
+<body class="theme-dark">
+
+  <!-- Scroll progress: a live signal bar -->
+  <div class="scanline" aria-hidden="true"><span id="progress"></span></div>
+
   <header class="topbar">
-    <div class="container navbar">
-      <a class="brand" href="#top" aria-label="Shiv Patel home">
-        <img src="./assets/mark.svg" width="32" height="32" alt="">Shiv Patel
-      </a>
-      <nav id="navigation" aria-label="Main">
-        <a href="#experience">Experience</a>
-        <a href="#work">Projects</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="btn resume" href="./assets/ShivPatel.pdf" target="_blank" rel="noopener">Résumé <span class="arrow" aria-hidden="true">↗</span></a>
-      <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
-      </button>
+    <a class="brand" href="#top" aria-label="Shiv Patel - home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">SHIV<span class="brand-dot">.</span>PATEL</span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="#work"><span class="idx">01</span> Work</a>
+      <a href="#about"><span class="idx">02</span> About</a>
+      <a href="#contact"><span class="idx">03</span> Contact</a>
+    </nav>
+    <div class="topmeta">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <time id="clock" class="clock" aria-label="Local time">--:--</time>
     </div>
   </header>
-  <main id="main">
+
+  <main id="top">
+
+    <!-- ===================== HERO ===================== -->
     <section class="hero" aria-labelledby="hero-name">
-      <div class="container hero-grid">
-        <div class="intro">
-          <p class="status">
-            <span class="availability">Open to work</span>
-            <span class="location">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
-              Hammond, LA
-            </span>
+      <div class="container hero-inner">
+        <p class="status" role="note">
+          <span class="status-live"><span class="pulse-dot"></span> Open to work</span>
+          <span class="sep">/</span>
+          <span>Hammond, LA</span>
+          <span class="sep">/</span>
+          <span>Southeastern alum</span>
+        </p>
+
+        <h1 id="hero-name" class="hero-name">
+          <span class="line" data-text="Shiv">Shiv</span>
+          <span class="line" data-text="Patel">Patel</span>
+        </h1>
+
+        <!-- Signature: live signal trace beneath the name -->
+        <div class="signal" aria-hidden="true">
+          <canvas id="wave"></canvas>
+        </div>
+
+        <div class="hero-grid">
+          <p class="hero-role">Fullstack&nbsp;Developer <span class="mid">·</span> AI&nbsp;/&nbsp;ML</p>
+          <p class="hero-copy">
+            I design clean interfaces and build the reliable systems behind them -
+            real-time signal pipelines, web platforms, and the infrastructure that keeps
+            them running.
           </p>
-          <h1 id="hero-name">Shiv Patel<span>.</span></h1>
-          <p class="role">Full-Stack &amp; Flutter Developer</p>
-          <p class="lead">I build web applications with React and .NET. I also maintain two production Flutter apps that customers and field professionals use on Android and iOS.</p>
-          <div class="actions">
-            <a class="btn primary" href="#experience">View experience
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
-            </a>
-            <a class="btn" href="#contact">Get in touch
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
-            </a>
+        </div>
+
+        <div class="cta">
+          <a class="btn btn-primary" href="#work">
+            View work <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn" href="./assets/ShivPatel.pdf" target="_blank" rel="noopener">Résumé</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <a class="scroll-hint" href="#capabilities" aria-label="Scroll to content">
+        <span class="scroll-hint-line"></span>
+        <span class="scroll-hint-label">SCROLL</span>
+      </a>
+    </section>
+
+    <!-- ===================== CAPABILITIES ===================== -->
+    <section id="capabilities" class="section band">
+      <div class="container">
+        <div class="cap-grid reveal">
+          <div class="cap">
+            <span class="cap-idx">A</span>
+            <h3>Interface &amp; UI/UX</h3>
+            <p>Clean, minimal layouts with a focus on typography, whitespace, and motion that guides rather than distracts.</p>
+          </div>
+          <div class="cap">
+            <span class="cap-idx">B</span>
+            <h3>Fullstack Engineering</h3>
+            <p>React / TypeScript on the front, Django &amp; Go on the back, Postgres underneath - shipped end to end.</p>
+          </div>
+          <div class="cap">
+            <span class="cap-idx">C</span>
+            <h3>AI/ML &amp; Signals</h3>
+            <p>Real-time signal processing, FFT analysis, and data pipelines that turn raw input into something usable.</p>
+          </div>
+          <div class="cap">
+            <span class="cap-idx">D</span>
+            <h3>Systems &amp; Infra</h3>
+            <p>Reliable services and distributed infrastructure - Docker, REST APIs, and Go-based back ends.</p>
           </div>
         </div>
-        <div class="portrait">
-          <img src="./assets/pic.jpg" width="1412" height="1532" alt="Shiv Patel in the mountains at sunset" fetchpriority="high">
-        </div>
       </div>
     </section>
 
-    <div class="toolbelt">
-      <ul class="container tools" aria-label="Core technologies">
-        <li><svg viewBox="0 0 30 30" aria-hidden="true" class="solid"><path d="M2 16 16 2h9L6.5 20.5zM9 23l10-10h9L18 23l5 5h-9z"/></svg>Flutter</li>
-        <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="m3 8 6-6 15 5 4 5v12l-4 4H12l-5-4zM3 8l18 1 3 3v16L3 8Zm5 15V13m12-4 4-2"/></svg>Dart</li>
-        <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="2.2" fill="currentColor"/><ellipse cx="16" cy="16" rx="15" ry="5.6"/><ellipse cx="16" cy="16" rx="15" ry="5.6" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="15" ry="5.6" transform="rotate(-60 16 16)"/></svg>React</li>
-        <li><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="3"/><path stroke-width="2.3" d="M6 13h9m-4.5 0v11m13-9c-2-4-9-1-5 3l3.5 1.5c5 3-2 7-5 3"/></svg>TypeScript</li>
-        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 22c4-1 5-16 10-16 6 0 10 18 15 18l3-2M2 25c8 0 11-18 17-18 5 0 8 11 11 12M2 19 6 9m4 15c4-3 5-14 11-14 3 0 7 7 9 6"/></svg>.NET</li>
-        <li><svg viewBox="0 0 28 28" aria-hidden="true"><ellipse cx="14" cy="6" rx="10" ry="4"/><path d="M4 6v16c0 5.4 20 5.4 20 0V6M4 14c0 5.4 20 5.4 20 0"/></svg>SQL Server</li>
-        <li><svg viewBox="0 0 30 30" aria-hidden="true" class="solid"><path d="m2 27 8-24h10l8 24h-8l-6-6-2 6zm8-11h8l-3-9-3 9zm1 2 10 7-2.5-7z" fill-rule="evenodd"/></svg>Azure</li>
-      </ul>
-    </div>
-
-    <section class="section container" id="experience" aria-labelledby="experience-title">
-      <div class="section-head">
-        <h2 id="experience-title">Professional experience</h2>
-        <span class="date">Aug 2026 — Present</span>
-      </div>
-      <div class="expertise">
-        <article>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="6" y="2" width="16" height="24" rx="3"/><path d="M11 5h6m-5 17h4"/></svg>
-          <h3>Flutter app development</h3>
-          <p>I maintain two Android and iOS apps in Flutter and Dart. I use GetX to manage UI state, connect screens to REST APIs, and refine sign-in, password recovery, and session handling.</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="4" width="24" height="20" rx="3"/><path d="M2 10h24M6 7h.1M10 7h.1M11 14l-3 3 3 3m6-6 3 3-3 3"/></svg>
-          <h3>Full-stack web development</h3>
-          <p>I build Angular interfaces and implement REST endpoints in C# and .NET. I follow requests through the service layer to SQL and NoSQL databases to troubleshoot missing or incorrect data.</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m3 8 11-6 11 6v12l-11 6-11-6zM3 8l11 6 11-6M14 14v12M8.5 5l11 6v5"/></svg>
-          <h3>Mobile release engineering</h3>
-          <p>I manage development and production environments, app versions, and signing. I upgrade the Android SDK, generate signed APKs and Android App Bundles (AABs), and configure iOS builds.</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m19 19 7 7M6 12h3l2-5 3 10 2-5h2"/></svg>
-          <h3>Production troubleshooting</h3>
-          <p>I reproduce bugs on physical devices, trace UI and API behavior, and investigate slow screens. I work with backend developers and stakeholders to confirm expected behavior and test fixes for reliability and performance.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="projects section" id="work" aria-labelledby="work-title">
+    <!-- ===================== WORK (merged) ===================== -->
+    <section id="work" class="section">
       <div class="container">
-        <div class="section-head">
-          <h2 id="work-title">Selected projects</h2>
-          <a class="text-link" href="work.html">All projects <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="project-grid">
-          <article class="project">
-            <a class="project-link" href="https://property-ops-data-hub.vercel.app/" target="_blank" rel="noopener">
-              <img loading="lazy" src="./assets/propertyops.svg" alt="Property dashboard showing location data and activity" width="1200" height="900">
-              <h3>PropertyOps <span class="arrow" aria-hidden="true">↗</span></h3>
+        <header class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-idx">01</span> Selected work</span>
+          <span class="head-line" aria-hidden="true"></span>
+        </header>
+
+        <div class="work-grid">
+          <article class="work-card reveal">
+            <a class="work-thumb" href="https://property-ops-data-hub.vercel.app/" target="_blank" rel="noopener" aria-label="PropertyOps live site">
+              <img src="./assets/propertyops.svg" alt="PropertyOps property-management platform" loading="lazy">
+              <span class="thumb-tag">LIVE</span>
             </a>
-            <p>I built the APIs behind a property management dashboard. The endpoints validate changes to location and user records and check permissions before saving data to SQL Server.</p>
-            <ul class="tags" aria-label="PropertyOps technologies"><li>C#</li><li>ASP.NET Core</li><li>EF Core</li><li>SQL Server</li></ul>
+            <div class="work-copy">
+              <p class="card-meta"><span class="card-idx">01</span> Full-stack developer · Property management + AI</p>
+              <h3>PropertyOps</h3>
+              <p class="muted">
+                A full-stack property-management platform for tracking locations, users, and
+                operational data. Built secure REST APIs with ASP.NET Core, C#, Entity Framework
+                Core, and SQL Server - full CRUD, DTOs, validation, and auth. Integrated the
+                <strong>OpenAI API</strong> so the app answers questions and surfaces insights
+                straight from property data, with backend services that keep API requests and
+                secrets locked down.
+              </p>
+              <ul class="stack" aria-label="Tech stack">
+                <li>ASP.NET Core</li><li>C#</li><li>EF Core</li><li>SQL Server</li><li>OpenAI</li><li>REST</li>
+              </ul>
+              <div class="btn-row">
+                <a class="btn btn-sm" href="https://property-ops-data-hub.vercel.app/" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
           </article>
-          <article class="project">
-            <a class="project-link" href="https://github.com/CivPatel/Legacy-HistoricDistrict-Project" target="_blank" rel="noopener">
-              <img loading="lazy" src="./assets/HammondHistoricDistrict.jpg" alt="Historic district website with property, tour, and event listings" width="1200" height="900">
-              <h3>Historic Hammond District <span class="arrow" aria-hidden="true">↗</span></h3>
+
+          <article class="work-card reveal">
+            <a class="work-thumb" href="https://github.com/CivPatel/Legacy-HistoricDistrict-Project" target="_blank" rel="noopener" aria-label="Historic Hammond District on GitHub">
+              <img src="./assets/HammondHistoricDistrict.jpg" alt="Historic Hammond District" loading="lazy">
+              <span class="thumb-tag">LIVE</span>
             </a>
-            <p>I built a public site for exploring historic properties, walking tours, and events, along with a content management system so city staff can update listings without editing code.</p>
-            <ul class="tags" aria-label="Historic Hammond technologies"><li>React</li><li>TypeScript</li><li>Django</li><li>PostgreSQL</li></ul>
+            <div class="work-copy">
+              <p class="card-meta"><span class="card-idx">02</span> Product designer &amp; developer · Web platform + CMS</p>
+              <h3>Historic Hammond District</h3>
+              <p class="muted">
+                Design and engineering for a public site and admin CMS covering historic
+                properties, self-guided walking tours, and community events - built to be
+                easy for the city to maintain. Django on the back, React/TypeScript on the
+                front, Postgres underneath.
+              </p>
+              <ul class="stack" aria-label="Tech stack">
+                <li>Django</li><li>React / TS</li><li>Postgres</li>
+              </ul>
+              <div class="btn-row">
+                <a class="btn btn-sm" href="https://github.com/CivPatel/Legacy-HistoricDistrict-Project" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card reveal">
+            <a class="work-thumb" href="#" aria-label="EEG Circuit project">
+              <img src="./assets/EEGCircuit.jpg" alt="EEG signal-processing circuit" loading="lazy">
+            </a>
+            <div class="work-copy">
+              <p class="card-meta"><span class="card-idx">03</span> Brain-wave detector · Hardware + DSP</p>
+              <h3>EEG Circuit</h3>
+              <p class="muted">
+                Designed and built an EEG/ECG circuit (AD620AN instrumentation amp,
+                TL084CN op-amps) to capture brain-wave and heart activity. A real-time
+                pipeline with noise-reduction filters and Python FFT analysis improved
+                signal clarity by <strong>40%</strong>, with live visualization in Processing.
+              </p>
+              <ul class="stack" aria-label="Tech stack">
+                <li>Python</li><li>FFT</li><li>Processing</li><li>Analog design</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="work-card reveal">
+            <a class="work-thumb" href="https://github.com/CivPatel/CMPS285-S24-S01-G02" target="_blank" rel="noopener" aria-label="Playback music player on GitHub">
+              <img src="./assets/Playback.jpg" alt="Playback music player interface" loading="lazy">
+            </a>
+            <div class="work-copy">
+              <p class="card-meta"><span class="card-idx">04</span> Lead developer · Streaming platform</p>
+              <h3>Playback - Music Player</h3>
+              <p class="muted">
+                Lead developer on a music &amp; podcast streaming platform. Built responsive
+                React interfaces on a Node / PHP backend supporting audio streaming and
+                auth for <strong>500+</strong> test users, with real-time notifications and
+                dynamic rendering that cut load times by <strong>~20%</strong>.
+              </p>
+              <ul class="stack" aria-label="Tech stack">
+                <li>React</li><li>Node.js</li><li>PHP</li><li>Auth</li>
+              </ul>
+              <div class="btn-row">
+                <a class="btn btn-sm" href="https://github.com/CivPatel/CMPS285-S24-S01-G02" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section container about" id="about" aria-labelledby="about-title">
-      <div>
-        <h2 id="about-title">About me</h2>
-        <p>I'm a software developer based in Hammond, Louisiana. I like working on features that span a screen, an API, and a database. On a coffee ordering project, I connected a React website and an Android app to the same order service and deployed it on Azure.</p>
-        <a class="text-link" href="work.html#ordering">Explore the ordering project <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="education">
-        <h3><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m1 10 13-6 13 6-13 6zM6 13v7q8 6 16 0v-7m4-2v8"/></svg> Education</h3>
-        <p class="degree">Bachelor of Science in Computer Science</p>
-        <p>Southeastern Louisiana University</p>
-        <p>Minor in Mathematics · Graduated December 2026</p>
-      </div>
-    </section>
-
-    <section class="contact section" id="contact" aria-labelledby="contact-title">
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="section">
       <div class="container">
-        <h2 id="contact-title">Get in touch</h2>
-        <p>I'm open to full-stack and Flutter development roles.</p>
-        <a class="email" href="mailto:pshiv4255@gmail.com">pshiv4255@gmail.com <span class="arrow" aria-hidden="true">↗</span></a>
-        <div class="links">
-          <a href="https://www.linkedin.com/in/shiivpatell/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/CivPatel" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="./assets/ShivPatel.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
+        <header class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-idx">02</span> About</span>
+          <span class="head-line" aria-hidden="true"></span>
+        </header>
+
+        <div class="about reveal">
+          <figure class="about-pic">
+            <img src="./assets/pic.jpg" alt="Portrait of Shiv Patel" loading="lazy">
+            <figcaption>Shiv Patel</figcaption>
+          </figure>
+          <div class="about-copy">
+            <p class="lead">
+              I'm Shiv. I graduated from Southeastern Louisiana University in December 2026
+              with a B.S. in Computer Science and a minor in Mathematics. I build clean UIs
+              and reliable systems with React/TypeScript, Python/Django, Go, and Postgres.
+            </p>
+            <p class="muted">
+              Right now I'm building the Historic Hammond District platform and exploring
+              distributed infrastructure in Go. I like problems that sit between design and
+              engineering - where how something feels matters as much as how it runs.
+            </p>
+            <div class="stack-block">
+              <div class="stack-cat">
+                <span class="stack-label">Languages</span>
+                <ul class="stack" aria-label="Languages">
+                  <li>Python</li><li>TypeScript</li><li>JavaScript</li><li>C#</li>
+                  <li>Go</li><li>Java</li><li>PHP</li><li>SQL</li>
+                </ul>
+              </div>
+              <div class="stack-cat">
+                <span class="stack-label">Frontend</span>
+                <ul class="stack" aria-label="Frontend">
+                  <li>React</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li><li>Responsive UI</li>
+                </ul>
+              </div>
+              <div class="stack-cat">
+                <span class="stack-label">Backend</span>
+                <ul class="stack" aria-label="Backend">
+                  <li>Django</li><li>ASP.NET Core</li><li>Node.js</li><li>PHP</li><li>REST APIs</li>
+                </ul>
+              </div>
+              <div class="stack-cat">
+                <span class="stack-label">Data</span>
+                <ul class="stack" aria-label="Databases">
+                  <li>PostgreSQL</li><li>SQL Server</li><li>Entity Framework Core</li><li>SQLite</li>
+                </ul>
+              </div>
+              <div class="stack-cat">
+                <span class="stack-label">AI &amp; Signals</span>
+                <ul class="stack" aria-label="AI and signal processing">
+                  <li>OpenAI API</li><li>NumPy</li><li>SciPy</li><li>FFT / DSP</li><li>Processing</li>
+                </ul>
+              </div>
+              <div class="stack-cat">
+                <span class="stack-label">DevOps &amp; Tools</span>
+                <ul class="stack" aria-label="DevOps and tools">
+                  <li>Docker</li><li>Git</li><li>GitHub</li><li>Vercel</li><li>Linux</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact reveal">
+          <p class="eyebrow"><span class="eyebrow-idx">03</span> Contact</p>
+          <h2 class="contact-head">Let's build something.</h2>
+          <p class="muted contact-sub">
+            Open to fullstack, AI/ML, and systems roles. Email is the fastest way to reach me.
+          </p>
+          <a class="mail" href="mailto:pshiv4255@gmail.com">
+            pshiv4255@gmail.com <span class="mail-arrow" aria-hidden="true">→</span>
+          </a>
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/shiivpatell/" target="_blank" rel="noopener">LinkedIn</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://github.com/CivPatel" target="_blank" rel="noopener">GitHub</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="./assets/ShivPatel.pdf" target="_blank" rel="noopener">Résumé</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
-  <footer class="container sitefoot">
-    <span>© 2026 Shiv Patel</span>
-    <a href="#top">Back to top ↑</a>
+
+  <footer class="sitefoot">
+    <div class="container foot-inner">
+      <span class="foot-mark">SHIV<span class="brand-dot">.</span>PATEL</span>
+      <span class="muted">© 2025 - Designed &amp; built by Shiv Patel</span>
+      <a class="foot-top" href="#top">Back to top ↑</a>
+    </div>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

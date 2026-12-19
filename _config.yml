@@ -1,4 +1,0 @@
-# Keep the original site backup and asset notes out of the published portfolio.
-exclude:
-  - Shiv-Website.zip
-  - assets/README.txt
