@@ -16,18 +16,9 @@ function syncMenu() {
 document.querySelector('.topbar').classList.add('has-menu');
 syncMenu();
 compact.addEventListener('change', syncMenu);
-menu.addEventListener('click', () => {
-  const opening = !navigation.classList.contains('open');
-  setMenu(opening);
-  if (opening) navigation.querySelector('a').focus({ preventScroll: true });
-});
+menu.addEventListener('click', () => setMenu(!navigation.classList.contains('open')));
 document.addEventListener('click', event => {
-  if (navigation.classList.contains('open') && !menu.contains(event.target)) setMenu(false);
-});
-document.addEventListener('focusin', event => {
-  if (navigation.classList.contains('open') && !navigation.contains(event.target) && !menu.contains(event.target)) {
-    setMenu(false);
-  }
+  if (!menu.contains(event.target)) setMenu(false);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && navigation.classList.contains('open')) {

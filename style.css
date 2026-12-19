@@ -81,7 +81,6 @@ nav a[aria-current] { color: var(--accent) }
   display: grid; grid-template-columns: 1.5fr 1fr; align-items: center;
   gap: clamp(30px, 5vw, 80px); padding-block: clamp(68px, 6.7vw, 104px);
 }
-.hero-grid > *, .case > *, .project-grid > * { min-width: 0 }
 .status, .availability, .location { display: flex; align-items: center }
 .status { gap: 16px; font-size: 14px; font-weight: 500; line-height: 1.2; margin-bottom: 28px }
 .availability { gap: 10px; color: #dbdfe1 }
@@ -174,7 +173,6 @@ h1 span, .role { color: var(--accent) }
 .page-title { font-size: clamp(50px, 7vw, 94px); letter-spacing: -.06em }
 .page-intro { padding-block: var(--space) 64px }
 .page-intro .lead { max-width: 62ch }
-.page-intro .text-link { margin-top: 20px }
 .case { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 6%; padding-block: 64px; border-top: 1px solid var(--line) }
 .case h2 { font-size: clamp(32px, 3vw, 42px); margin: 0 0 18px }
 .case p + p, .case .tags, .case .text-link { margin-top: 18px }
@@ -182,7 +180,8 @@ h1 span, .role { color: var(--accent) }
 .case-visual svg { width: 100%; height: auto; display: block }
 .standalone { min-height: 100svh; display: flex; flex-direction: column }
 .standalone main { display: grid; align-items: center; flex: 1 }
-.standalone .page-title { font-size: clamp(48px, 6.5vw, 88px) }
 .standalone .email { margin-top: 28px }
 .standalone .links { justify-content: start }
 .standalone .sitefoot { border-top: 1px solid var(--line) }
+.page-intro .text-link { margin-top: 20px }
+.standalone .page-title { font-size: clamp(48px, 6.5vw, 88px) }

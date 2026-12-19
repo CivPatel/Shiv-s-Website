@@ -1,6 +1,4 @@
-# Publish only the public résumé and current site content.
+# Keep the original site backup and asset notes out of the published portfolio.
 exclude:
   - Shiv-Website.zip
   - assets/README.txt
-  - "assets/Shiv's Resume.pdf"
-  - _resume.html
