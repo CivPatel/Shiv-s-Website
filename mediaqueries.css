@@ -1,119 +1,46 @@
-@media (max-width: 1020px) {
-  :root { --gutter: 5vw }
-  .bar { gap: 25px }
-  nav { gap: 22px }
-  .hero-art { width: min(84vw, 86svh) }
-  .story { gap: 4% }
-  .device-stage { --height: min(65svh, 62vw) }
-  .showcase, .district { grid-template-columns: 1fr 1fr; padding: 55px 4.5% }
-  .browser { border-radius: 8px }
-  .bio { gap: 6% }
-  .picture img { min-height: 440px; object-fit: cover; object-position: left center }
+/* =======================================================================
+   Responsive - mobile-first refinements
+   ======================================================================= */
+
+/* Tablet / small laptop */
+@media (max-width: 960px){
+  .cap-grid{ grid-template-columns:repeat(2,1fr) }
+  .spotlight{ grid-template-columns:1fr }
+  .spotlight-media{ min-height:240px; aspect-ratio:16/10 }
+  .work-card{ grid-template-columns:220px 1fr }
+  .about{ grid-template-columns:220px 1fr }
+  .hero-grid{ grid-template-columns:1fr; gap:14px; max-width:640px }
 }
 
-@media (max-width: 760px) {
-  :root { --header: 57px; --space: 80px; --gutter: max(22px, 6vw) }
-  h1, h2 { font-size: clamp(42px, 9.6vw, 64px) }
-  h3 { font-size: clamp(36px, 7.4vw, 47px) }
-  .kicker { margin-bottom: 12px; font-size: 17px }
-  .summary { font-size: 20px }
-  .bar { flex-wrap: wrap; gap: 0 18px }
-  .brand { font-size: 20px }
-  .resume { font-size: 13px; padding: 7px 13px; gap: 5px }
-  .menu-toggle {
-    position: relative; width: 41px; height: 44px; background: none; border: 0;
-    margin: 0 -10px 0 -10px; padding: 0;
-  }
-  .menu-toggle span {
-    background: currentColor; position: absolute; top: 18px; left: 11px;
-    width: 20px; height: 1.6px; border-radius: 4px; transition: transform .25s var(--ease);
-  }
-  .menu-toggle span + span { top: 25px }
-  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg) }
-  .menu-toggle[aria-expanded="true"] span + span { transform: translateY(-3.5px) rotate(-45deg) }
-  nav { order: 3; width: 100%; gap: 10px; justify-content: space-between }
-  nav a { font-size: 13px }
-  .has-menu nav { display: none }
-  .has-menu nav.open {
-    display: grid; grid-template-columns: 1fr; gap: 0; position: absolute; top: 100%; left: 0;
-    background: #fff; padding: 12px var(--gutter) 26px; box-shadow: 0 32px 30px #0001;
-    max-height: calc(100svh - var(--header)); overflow-y: auto;
-  }
-  .over-dark nav.open { background: #111113 }
-  .has-menu nav a { opacity: 1; font-weight: 550; font-size: 22px; letter-spacing: -.03em }
-  .hero { padding-block: clamp(56px, 8svh, 86px) 62px }
-  .hero h1 { font-size: clamp(56px, 15vw, 86px) }
-  .role { font-size: clamp(21px, 5.5vw, 32px); margin-top: 12px; text-wrap: balance }
-  .intro { font-size: 18px; margin-top: 18px; max-width: 34ch }
-  .hero .actions { gap: 24px; margin-top: 26px }
-  .hero-art { margin-top: 52px; width: 93vw }
-  .button { min-height: 44px; font-size: 16px; padding: 12px 22px }
-  .link { font-size: 16px }
-  .disciplines, .showcase, .district, .bio, .note { grid-template-columns: 1fr; gap: 0 }
-  .disciplines { gap: 58px }
-  .sculpture { width: 202px; margin-bottom: 14px }
-  .disciplines h3 + p { margin-top: 18px; max-width: 36ch }
-  .story-head .summary { margin-top: 20px }
-  .story { display: block; margin-top: 42px }
-  .device-stage {
-    --height: min(41svh, 420px);
-    z-index: 2; top: calc(var(--header) - 1px); padding-block: 25px 12px;
-    background: #050506;
-  }
-  .device-stage::before { inset: 0 }
-  .device-stage::after {
-    content: ""; position: absolute; top: 100%; left: 0; width: 100%; height: 26px;
-    background: linear-gradient(#050506, transparent);
-  }
-  .device-stage figcaption { margin-top: 12px; font-size: 12px }
-  .chapters { text-align: center; padding: 0 }
-  .chapters article { min-height: 39svh; padding: 40px 0; margin: auto }
-  .chapters h3 { font-size: clamp(30px, 6vw, 39px) }
-  .chapters p { font-size: 17px; margin-top: 15px }
-  .section-head { margin-bottom: 32px; gap: 12px; flex-wrap: wrap; align-items: center }
-  .showcase, .district { padding: clamp(28px, 6vw, 44px); border-radius: 23px }
-  .project-copy { max-width: 46ch }
-  .project-copy h3 br { display: none }
-  .project-copy h3 { font-size: clamp(32px, 6.5vw, 43px); line-height: 1.08 }
-  .project-copy h3 + p { margin-top: 15px }
-  .project-copy .actions { gap: 18px; margin: 16px 0 30px }
-  .district .browser { grid-area: auto }
-  .browser { border-radius: 6px }
-  .showcase + .showcase { margin-top: 22px }
-  .bio { max-width: 520px; gap: 42px }
-  .picture { border-radius: 20px }
-  .picture img { min-height: 0; aspect-ratio: 1.12; object-position: center 42% }
-  .contact { padding-block: 100px }
-  .contact .summary { margin-top: 20px }
-  .email { font-size: clamp(23px, 6.7vw, 35px); margin-top: 30px }
-  .social { gap: 24px 28px; margin-top: 27px }
-  .footer-row { flex-wrap: wrap; font-size: 13px; gap: 10px 15px }
-  .footer-row span:nth-child(2) { order: 3; width: 100% }
-  .note { padding: 44px 0; gap: 24px }
-  .note img { width: 100%; margin: 24px 0 0 }
+/* Large phone */
+@media (max-width: 680px){
+  :root{ --radius:14px }
+
+  .topnav{ display:none }                 /* keep header clean on mobile */
+  .topbar{ height:58px }
+
+  .hero{ min-height:auto; padding-block:44px 56px }
+  .hero-name{ font-size:clamp(52px,20vw,96px) }
+  .signal{ height:64px }
+  .scroll-hint{ display:none }
+
+  .cap-grid{ grid-template-columns:1fr }
+
+  .work-card{ grid-template-columns:1fr; gap:16px }
+  .work-thumb{ aspect-ratio:16/10 }
+
+  .about{ grid-template-columns:1fr; gap:24px }
+  .about-pic{ max-width:220px }
+  .stack-block{ flex-direction:column; gap:10px }
+  .stack-label{ padding-top:0 }
+
+  .foot-inner{ justify-content:center; text-align:center }
 }
-@media (max-width: 470px) {
-  .section-head { display: grid; gap: 10px }
-  .project-copy h3 br { display: initial }
-  .actions, .social { gap: 18px }
-}
-@media (max-width: 375px) {
-  .social { gap: 14px }
-  .social .link { font-size: 14px }
-  .role { font-size: 5.58vw }
-  nav { flex-wrap: wrap }
-}
-@media (max-height: 580px) {
-  .device-stage { position: relative; top: auto; --height: min(340px, 68svh) }
-  .story { display: block }
-  .chapters { padding: 0; text-align: center }
-  .chapters article { margin: auto; padding-block: 26px; min-height: 0 }
-}
-@media (max-width: 760px) {
-  .ordering { padding: clamp(28px, 6vw, 44px) }
-  .demo { width: 100%; justify-self: center }
-}
-@media (max-width: 360px) {
-  .ordering { padding-inline: 20px }
-  .project-copy .actions { gap: 15px }
+
+/* Small phone */
+@media (max-width: 400px){
+  .status{ font-size:11.5px; gap:7px }
+  .cta{ gap:9px }
+  .btn{ padding:11px 15px }
+  .contact-links{ flex-wrap:wrap }
 }

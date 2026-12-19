@@ -1,98 +1,89 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projects — Shiv Patel</title>
-  <meta name="description" content="Explore Shiv Patel’s web and mobile projects, including a cross-platform ordering service, PropertyOps, and the Historic Hammond District website.">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="canonical" href="https://shivpatel.fyi/work.html">
-  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="mediaqueries.css">
-  <script defer src="script.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shiv Patel - Work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mediaqueries.css" />
 </head>
-<body id="top">
-  <a href="#main" class="skip">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap bar">
-      <a class="brand" href="index.html#top">Shiv Patel</a>
-      <nav id="nav" aria-label="Primary navigation">
-        <a href="index.html#capabilities">Expertise</a>
-        <a href="index.html#experience">Experience</a>
-        <a href="work.html" aria-current="page">Work</a>
-        <a href="index.html#about">About</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-      <a class="resume" href="assets/ShivPatel.pdf" target="_blank" rel="noopener">Résumé
-        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 12 4M4 4h8v8"/></svg>
-      </a>
-      <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" hidden><span></span><span></span></button>
-    </div>
+<body class="theme-dark">
+  <header class="topbar">
+    <a class="logo" href="index.html" aria-label="About">
+      <span class="w-mark"></span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="index.html">About</a>
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <time id="clock" class="clock" aria-label="Local time"></time>
   </header>
 
-  <main id="main">
-    <header class="wrap page-intro">
-      <h1>Projects.</h1>
-      <p class="summary">From mobile ordering to a city’s historic archive, each project started with a different problem.</p>
-    </header>
-    <div id="projects" class="wrap notes">
-      <article class="note" id="ordering">
-        <div>
-          <p class="kicker">Web and mobile</p>
-          <h2>One menu.<br>Two ways to order.</h2>
+  <main>
+    <section class="container section reveal">
+      <h1 class="display center">Work</h1>
+      <p class="muted center">Selected projects and builds.</p>
+    </section>
+
+    <!-- Latest Work -->
+    <section id="latest" class="container section reveal">
+      <h2 class="section-label">Latest Work</h2>
+      <article class="spotlight">
+        <div class="spotlight-media tilt">
+          <img src="./assets/HammondHistoricDistrict.jpg" alt="Historic Hammond District">
         </div>
-        <div>
-          <p>I built a React website and a React Native Android app for ordering coffee. Customers can browse menus, sign in, make reservations, and check their order history.</p>
-          <p>Both clients use one ASP.NET Core API and the same SQL database. I configured deployments with GitHub Actions and hosted the backend on Azure App Service.</p>
-          <p class="technology">React · Expo · React Native · C# · Azure SQL</p>
-          <div class="actions"><a class="link" href="index.html#ordering">Try the ordering demo</a></div>
-        </div>
-      </article>
-      <article class="note" id="propertyops">
-        <div>
-          <h2>PropertyOps</h2>
-          <img src="assets/propertyops.svg" width="1200" height="900" alt="Property dashboard" loading="lazy">
-        </div>
-        <div>
-          <p>Property managers need to see changes across locations and control who can make them. I built a dashboard and REST APIs for managing users, locations, and property records.</p>
-          <p>I implemented authentication, permissions, and input validation. Entity Framework Core handles the database operations behind each change.</p>
-          <p class="technology">C# · ASP.NET Core · Entity Framework Core · SQL Server</p>
-          <div class="actions">
-            <a class="link external" href="https://property-ops-data-hub.vercel.app/" target="_blank" rel="noopener">Live demo</a>
-            <a class="link external" href="https://github.com/CivPatel/PropertyOps-Data-Hub" target="_blank" rel="noopener">GitHub</a>
+        <div class="spotlight-copy">
+          <p class="eyebrow">01 | Product Designer & Developer</p>
+          <h3>Historic Hammond District</h3>
+          <p class="muted">Design + engineering for an admin CMS and a public site: properties, walking tours, and events. Django, React/TS, Postgres.</p>
+          <div class="btn-row">
+            <a class="btn" href="https://github.com/CivPatel/Legacy-HistoricDistrict-Project" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="#">Case Study</a>
           </div>
         </div>
       </article>
-      <article class="note" id="latest">
-        <div>
-          <h2>Historic Hammond District</h2>
-          <img src="assets/HammondHistoricDistrict.jpg" width="1200" height="900" alt="Historic district guide" loading="lazy">
-        </div>
-        <div>
-          <p>Visitors can explore local history through property photos, maps, walking tours, and community events. City staff need a way to keep those details current.</p>
-          <p>I helped build the public experience in React and the admin tools in Django. Staff can upload photos, edit property details, and choose which records to publish.</p>
-          <p class="technology">React · TypeScript · Django REST Framework · PostgreSQL</p>
-          <div class="actions"><a class="link external" href="https://github.com/CivPatel/Legacy-HistoricDistrict-Project" target="_blank" rel="noopener">GitHub</a></div>
-        </div>
-      </article>
-      <article class="note" id="audio">
-        <div><h2>Music and podcasts</h2></div>
-        <div>
-          <p>I led development on a streaming project. I connected a responsive React player to backend services for sign-in and audio delivery, and added real-time notifications.</p>
-          <p class="technology">React · Node.js · PHP</p>
-          <div class="actions"><a class="link external" href="https://github.com/CivPatel/CMPS285-S24-S01-G02" target="_blank" rel="noopener">GitHub (access required)</a></div>
-        </div>
-      </article>
-      <a class="link" href="index.html#experience">Explore my Flutter experience</a>
-    </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="container section reveal">
+      <h2 class="section-label">Projects</h2>
+      <div class="work-grid">
+        <article class="work-card tilt">
+          <div class="work-thumb">
+            <img src="./assets/EEGCircuit.jpg" alt="EEG Circuit">
+          </div>
+          <div class="work-copy">
+            <div class="card-meta">01 | Brain Wave Detector</div>
+            <h3>EEG Circuit</h3>
+            <p class="muted">Designed and built an EEG (and ECG) circuit using an AD620AN instrumentation amplifier and TL084CN op-amps to measure brain wave activity and heartbeats. Enhanced EEG signal clarity by 40 through designing a real-time signal processing pipeline with noise-reduction filters and Python-based FFT analysis. Utilized Processing-based software to visualize real-time brain wave data and implemented FFT for frequency domain analysis. Integrated Python scripts for post-processing and advanced signal analysis, including time-series plotting and feature extraction.</p>
+          </div>
+        </article>
+
+        <article class="work-card tilt">
+          <div class="work-thumb">
+            <img src="./assets/Playback.jpg" alt="Playback Music Player">
+          </div>
+          <div class="work-copy">
+            <div class="card-meta">02 | Lead Developer</div>
+            <h3>Playback - Music Player</h3>
+            <p class="muted">Developed visually engaging and responsive user interfaces using HTML, CSS, and JavaScript for the Playback music and podcast platform. Integrated React frontend with Node.js/PHP backend to support audio streaming and authentication, ensuring seamless playback for 500+ test users. Boosted user engagement by designing dynamic content rendering and real-time notifications in React, reducing page load times by 20. Applied React.js for modular frontend development, improved reliability, scalability, or performance.</p>
+            <div class="btn-row">
+              <a class="btn" href="https://github.com/CivPatel/CMPS285-S24-S01-G02" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
-  <footer class="dark">
-    <div class="wrap footer-row">
-      <span>© 2026 Shiv Patel</span>
-      <span>Hammond, LA <time id="clock" aria-label="Local time in Hammond"></time></span>
-      <a href="#top">Back to top ↑</a>
-    </div>
+
+  <footer class="sitefoot">
+    <p>© 2026 Shiv Patel</p>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

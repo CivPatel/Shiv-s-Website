@@ -1,56 +1,45 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact — Shiv Patel</title>
-  <meta name="description" content="Get in touch with Shiv Patel about full-stack and Flutter development roles. Email, professional profiles, and résumé.">
-  <meta name="theme-color" content="#050506">
-  <link rel="canonical" href="https://shivpatel.fyi/contact.html">
-  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="mediaqueries.css">
-  <script defer src="script.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shiv Patel - Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mediaqueries.css" />
 </head>
-<body id="top" class="contact-page">
-  <a href="#main" class="skip">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap bar">
-      <a class="brand" href="index.html#top">Shiv Patel</a>
-      <nav id="nav" aria-label="Primary navigation">
-        <a href="index.html#capabilities">Expertise</a>
-        <a href="index.html#experience">Experience</a>
-        <a href="work.html">Work</a>
-        <a href="index.html#about">About</a>
-        <a href="contact.html" aria-current="page">Contact</a>
-      </nav>
-      <a class="resume" href="assets/ShivPatel.pdf" target="_blank" rel="noopener">Résumé
-        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 12 4M4 4h8v8"/></svg>
-      </a>
-      <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" hidden><span></span><span></span></button>
-    </div>
+<body class="theme-dark">
+  <header class="topbar">
+    <a class="logo" href="index.html" aria-label="About">
+      <span class="w-mark"></span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="index.html">About</a>
+      <a href="work.html">Work</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <time id="clock" class="clock" aria-label="Local time"></time>
   </header>
 
-  <main id="main">
-    <section id="contact" class="contact dark section" aria-labelledby="contact-title">
-      <div class="wrap">
-        <h1 id="contact-title">Let’s build something.</h1>
-        <p class="summary">I’m open to full-stack and Flutter development roles.</p>
-        <a class="email" href="mailto:pshiv4255@gmail.com">pshiv4255@gmail.com</a>
-        <div class="social">
-          <a class="link external" href="https://www.linkedin.com/in/shiivpatell/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="link external" href="https://github.com/CivPatel" target="_blank" rel="noopener">GitHub</a>
-          <a class="link external" href="assets/ShivPatel.pdf" target="_blank" rel="noopener">Résumé</a>
-        </div>
+  <main>
+    <section class="container section reveal">
+      <h1 class="display center">Contact</h1>
+      <p class="muted center">Email is best - I’m always open to internships, collaborations, and freelance work.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:pshiv4255@gmail.com">Email</a>
+        <a class="btn" href="https://www.linkedin.com/in/shiivpatell/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/CivPatel" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="./assets/ShivPatel.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
     </section>
   </main>
-  <footer class="dark">
-    <div class="wrap footer-row">
-      <span>© 2026 Shiv Patel</span>
-      <span>Hammond, LA <time id="clock" aria-label="Local time in Hammond"></time></span>
-      <a href="index.html">Home →</a>
-    </div>
+
+  <footer class="sitefoot">
+    <p>© 2026 Shiv Patel</p>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
