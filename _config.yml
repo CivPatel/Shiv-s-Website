@@ -1,0 +1,4 @@
+# Leave the old site archive and asset notes out of the public site.
+exclude:
+  - Shiv-Website.zip
+  - assets/README.txt
