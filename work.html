@@ -1,89 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shiv Patel - Work</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web and mobile projects | Shiv Patel</title>
+  <meta name="description" content="Full-stack projects by Shiv Patel, including a web and mobile ordering system, property management dashboard, and historic district website.">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="canonical" href="https://shivpatel.fyi/work.html">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="mediaqueries.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mediaqueries.css">
+  <script src="script.js" defer></script>
 </head>
-<body class="theme-dark">
+<body id="top">
+  <a href="#main" class="skip-link">Skip to content</a>
   <header class="topbar">
-    <a class="logo" href="index.html" aria-label="About">
-      <span class="w-mark"></span>
-    </a>
-    <nav class="topnav" aria-label="Primary">
-      <a href="index.html">About</a>
-      <a href="work.html" aria-current="page">Work</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-    <time id="clock" class="clock" aria-label="Local time"></time>
+    <div class="container navbar">
+      <a class="brand" href="index.html" aria-label="Shiv Patel home">
+        <img src="./assets/mark.svg" width="32" height="32" alt="">Shiv Patel
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html#experience">Experience</a>
+        <a href="work.html" aria-current="page">Projects</a>
+        <a href="index.html#about">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="btn resume" href="./assets/ShivPatel.pdf" target="_blank" rel="noopener">Résumé <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
+      </button>
+    </div>
   </header>
-
-  <main>
-    <section class="container section reveal">
-      <h1 class="display center">Work</h1>
-      <p class="muted center">Selected projects and builds.</p>
-    </section>
-
-    <!-- Latest Work -->
-    <section id="latest" class="container section reveal">
-      <h2 class="section-label">Latest Work</h2>
-      <article class="spotlight">
-        <div class="spotlight-media tilt">
-          <img src="./assets/HammondHistoricDistrict.jpg" alt="Historic Hammond District">
-        </div>
-        <div class="spotlight-copy">
-          <p class="eyebrow">01 | Product Designer & Developer</p>
-          <h3>Historic Hammond District</h3>
-          <p class="muted">Design + engineering for an admin CMS and a public site: properties, walking tours, and events. Django, React/TS, Postgres.</p>
-          <div class="btn-row">
-            <a class="btn" href="https://github.com/CivPatel/Legacy-HistoricDistrict-Project" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn" href="#">Case Study</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="container section reveal">
-      <h2 class="section-label">Projects</h2>
-      <div class="work-grid">
-        <article class="work-card tilt">
-          <div class="work-thumb">
-            <img src="./assets/EEGCircuit.jpg" alt="EEG Circuit">
-          </div>
-          <div class="work-copy">
-            <div class="card-meta">01 | Brain Wave Detector</div>
-            <h3>EEG Circuit</h3>
-            <p class="muted">Designed and built an EEG (and ECG) circuit using an AD620AN instrumentation amplifier and TL084CN op-amps to measure brain wave activity and heartbeats. Enhanced EEG signal clarity by 40 through designing a real-time signal processing pipeline with noise-reduction filters and Python-based FFT analysis. Utilized Processing-based software to visualize real-time brain wave data and implemented FFT for frequency domain analysis. Integrated Python scripts for post-processing and advanced signal analysis, including time-series plotting and feature extraction.</p>
-          </div>
-        </article>
-
-        <article class="work-card tilt">
-          <div class="work-thumb">
-            <img src="./assets/Playback.jpg" alt="Playback Music Player">
-          </div>
-          <div class="work-copy">
-            <div class="card-meta">02 | Lead Developer</div>
-            <h3>Playback - Music Player</h3>
-            <p class="muted">Developed visually engaging and responsive user interfaces using HTML, CSS, and JavaScript for the Playback music and podcast platform. Integrated React frontend with Node.js/PHP backend to support audio streaming and authentication, ensuring seamless playback for 500+ test users. Boosted user engagement by designing dynamic content rendering and real-time notifications in React, reducing page load times by 20. Applied React.js for modular frontend development, improved reliability, scalability, or performance.</p>
-            <div class="btn-row">
-              <a class="btn" href="https://github.com/CivPatel/CMPS285-S24-S01-G02" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </div>
-        </article>
+  <main id="main" class="container">
+    <header class="page-intro">
+      <h1 class="page-title">Web &amp; mobile projects<span>.</span></h1>
+      <p class="lead">These projects cover the full path from a web or mobile interface to a deployed API and database.</p>
+      <a class="text-link" href="index.html#experience">See my production Flutter work <span aria-hidden="true">→</span></a>
+    </header>
+    <article class="case" id="ordering">
+      <div class="case-visual">
+        <svg viewBox="0 0 360 270" aria-label="A website and a mobile app connected to one API and database" role="img">
+          <g stroke="#c7cbd2" stroke-width="2">
+            <rect x="15" y="12" width="138" height="88" rx="9"/>
+            <path d="M15 32h138M29 22h1m7 0h1m7 0h1"/>
+            <rect x="249" y="2" width="58" height="108" rx="10"/>
+            <path d="M270 10h16m-13 92h10"/>
+          </g>
+          <g id="cup" stroke-width="2.4">
+            <path d="M64 56h32v14a13 13 0 0 1-13 13h-6a13 13 0 0 1-13-13zm32 3h4a7 7 0 0 1 0 14h-4M74 49v-5m12 5v-5M62 87h38"/>
+          </g>
+          <use href="#cup" transform="translate(213 4) scale(.78)"/>
+          <path stroke-dasharray="4 5" d="M84 101v39h194v-30M180 140v20m0 42v22"/>
+          <rect x="137" y="160" width="86" height="42" rx="8"/>
+          <text x="180" y="187" fill="currentColor" stroke="none" text-anchor="middle" font-family="monospace" font-size="18">API</text>
+          <g stroke="#c7cbd2">
+            <ellipse cx="180" cy="229" rx="27" ry="7"/>
+            <path d="M153 229v29c0 10 54 10 54 0v-29m-54 14c0 10 54 10 54 0"/>
+          </g>
+        </svg>
       </div>
-    </section>
+      <div class="case-copy">
+        <h2>Coffee ordering across web and mobile</h2>
+        <p>I built a React website and an Android app with React Native and Expo. Both clients use the same ASP.NET Core API for sign-in, menu browsing, reservations, orders, and order history.</p>
+        <p>I modeled the data with Entity Framework Core and SQL Server, configured deployments with GitHub Actions, and set up the backend on Azure App Service with Azure SQL.</p>
+        <ul class="tags" aria-label="Ordering technologies"><li>React Native</li><li>Expo</li><li>C#</li><li>SQL Server</li><li>Azure</li></ul>
+      </div>
+    </article>
+    <article class="case" id="propertyops">
+      <img loading="lazy" src="./assets/propertyops.svg" width="1200" height="900" alt="PropertyOps dashboard with location records and activity">
+      <div class="case-copy">
+        <h2>PropertyOps</h2>
+        <p>I built a property management application for tracking locations, users, and related records. The dashboard connects to REST endpoints for creating, viewing, editing, and deleting records.</p>
+        <p>I implemented authentication and permission checks, defined request and response models, and validated input before saving changes through Entity Framework Core.</p>
+        <ul class="tags" aria-label="PropertyOps technologies"><li>ASP.NET Core</li><li>C#</li><li>EF Core</li><li>SQL Server</li></ul>
+        <a class="text-link" href="https://property-ops-data-hub.vercel.app/" target="_blank" rel="noopener">Open dashboard <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="case" id="hammond">
+      <img loading="lazy" src="./assets/HammondHistoricDistrict.jpg" width="1200" height="900" alt="Historic Hammond District website and walking tour navigation">
+      <div class="case-copy">
+        <h2>Historic Hammond District</h2>
+        <p>I designed and developed a site where visitors can find historic properties, follow walking tours, and browse community events.</p>
+        <p>City staff can manage those listings through an admin interface. I connected the React and TypeScript frontend to Django and PostgreSQL so updates appear on the public site.</p>
+        <ul class="tags" aria-label="Historic Hammond technologies"><li>React</li><li>TypeScript</li><li>Django</li><li>PostgreSQL</li></ul>
+        <a class="text-link" href="https://github.com/CivPatel/Legacy-HistoricDistrict-Project" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
   </main>
-
-  <footer class="sitefoot">
-    <p>© 2026 Shiv Patel</p>
+  <footer class="container sitefoot">
+    <span>© 2026 Shiv Patel</span>
+    <a href="#top">Back to top ↑</a>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>

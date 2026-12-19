@@ -1,0 +1,6 @@
+# Publish only the public résumé and current site content.
+exclude:
+  - Shiv-Website.zip
+  - assets/README.txt
+  - "assets/Shiv's Resume.pdf"
+  - _resume.html
