@@ -65,16 +65,25 @@
   const hero = document.querySelector('.hero-art');
   const story = document.querySelector('.story');
   const chapters = [...document.querySelectorAll('.chapters article')];
-  const sections = [...document.querySelectorAll('main > section[id]')].reverse();
+  const sections = [...document.querySelectorAll('main > section[id]')];
   const links = [...nav.querySelectorAll('a[href^="#"]')];
   let pending = false;
-  let activeSection;
 
   function paintScroll() {
     pending = false;
     const threshold = header.offsetHeight + 2;
-    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const current = atEnd ? sections[0] : sections.find(section => section.getBoundingClientRect().top <= threshold);
+    const current = sections.findLast(section => section.getBoundingClientRect().top <= threshold);
+    const inDark = current?.classList.contains('dark') || document.body.classList.contains('contact-page');
+    header.classList.toggle('over-dark', inDark && !nav.classList.contains('open'));
+    for (const link of links) {
+      if (link.hash === '#' + current?.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    if (hero && scrollY < innerHeight * 1.5) {
+      const progress = reducedMotion.matches ? 0 : Math.min(1, scrollY / innerHeight);
+      hero.style.setProperty('--lift', progress * -20 + 'px');
+      hero.style.setProperty('--scale', 1 + progress * .045);
+    }
     if (story) {
       // Follow the text in the normal scroll flow. The phone is illustrative.
       const line = innerHeight * (compact.matches ? .76 : .5);
@@ -86,19 +95,6 @@
         if (delta < distance) { distance = delta; closest = i; }
       });
       if (story.dataset.step !== String(closest)) story.dataset.step = closest;
-    }
-    if (current !== activeSection) {
-      activeSection = current;
-      header.classList.toggle('over-dark', Boolean(current?.classList.contains('dark')));
-      for (const link of links) {
-        if (link.hash === '#' + current?.id) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
-    }
-    if (hero && scrollY < innerHeight * 1.5) {
-      const progress = reducedMotion.matches ? 0 : Math.min(1, Math.max(0, scrollY / innerHeight));
-      hero.style.setProperty('--lift', progress * -20 + 'px');
-      hero.style.setProperty('--scale', 1 + progress * .045);
     }
   }
   function requestPaint() {

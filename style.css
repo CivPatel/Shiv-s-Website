@@ -56,15 +56,6 @@ img { display: block; width: 100%; height: auto }
   transition: color .4s, background-color .4s;
 }
 .site-header.over-dark { color: #fafafa; background: rgb(15 15 17 / 82%); border-color: rgb(255 255 255 / 10%) }
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }
-    body:not(.contact-page) .site-header::after {
-      content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: #0071e3;
-      transform-origin: left; animation: progress linear both; animation-timeline: scroll(root block);
-    }
-  }
-}
 .bar, nav, .resume { display: flex; align-items: center }
 .bar { gap: clamp(26px, 3.2vw, 50px); min-height: calc(var(--header) - 1px) }
 .brand { margin-right: auto; font-size: 22px; font-weight: 650; line-height: 1; letter-spacing: -.027em }
@@ -153,7 +144,7 @@ nav a:hover, nav a[aria-current] { color: var(--blue); opacity: 1 }
 .display::before, .display::after { content: ""; position: absolute; left: 50%; translate: -50%; z-index: 2; border-radius: 100px; background: #060608 }
 .display::before { top: 1.3%; width: 29%; height: 3.9% }
 .display::after { bottom: .9%; width: 33%; height: .56% }
-.story .display img { position: absolute; inset: 0; height: 100%; opacity: 0; transform: scale(1.035); transition: opacity .42s, transform .62s var(--ease) }
+.display img { position: absolute; inset: 0; height: 100%; opacity: 0; transform: scale(1.035); transition: opacity .42s, transform .62s var(--ease) }
 .story[data-step="0"] img:nth-child(1),
 .story[data-step="1"] img:nth-child(2),
 .story[data-step="2"] img:nth-child(3) { opacity: 1; transform: none }
@@ -216,8 +207,6 @@ nav a:hover, nav a[aria-current] { color: var(--blue); opacity: 1 }
 .note p + p, .note .actions { margin-top: 18px }
 .note .technology { font-size: 15px; color: var(--ink); font-weight: 500 }
 .note img { border-radius: 18px; margin-top: 28px }
-.coffee-photo { display: block }
-.coffee-photo img { aspect-ratio: 1.65; object-fit: cover; object-position: center 30% }
 .notes .actions { gap: 20px }
 .contact-page { min-height: 100svh; display: flex; flex-direction: column }
 .contact-page .contact { padding-block: 68px }
@@ -244,7 +233,7 @@ nav a:hover, nav a[aria-current] { color: var(--blue); opacity: 1 }
 
 /* Interactive ordering preview */
 .ordering { background: #f8f3ee; padding-block: 60px; grid-template-columns: 1fr 1fr }
-.demo { display: grid; justify-items: center; grid-template-columns: minmax(0, 1fr) }
+.demo { container-type: inline-size; display: grid; justify-items: center; grid-template-columns: minmax(0, 1fr) }
 .demo .phone {
   width: min(100%, 290px); height: auto; aspect-ratio: .503; isolation: isolate;
   box-shadow: 0 30px 50px -15px #58381c45, 0 0 0 1px #38383b, inset 0 0 0 1px #ddd;
