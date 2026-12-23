@@ -1,322 +1,753 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shiv Patel - Fullstack Developer & AI/ML</title>
-  <meta name="description" content="Shiv Patel - fullstack developer and AI/ML engineer. I design clean interfaces and build the reliable systems behind them, from real-time signal pipelines to web platforms." />
-  <meta name="theme-color" content="#08090b" />
+  <title>Shiv Patel — Fullstack Developer &amp; AI/ML Engineer</title>
+  <meta name="description" content="Portfolio of Shiv Patel — fullstack developer, AI/ML builder, and computer science graduate from Southeastern Louisiana University. Clean interfaces, reliable cloud systems, and real-time signal pipelines." />
+  <meta name="theme-color" content="#060a14" />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Shiv Patel - Fullstack Developer & AI/ML" />
-  <meta property="og:description" content="Clean interfaces, reliable systems. Selected work and projects." />
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="Shiv Patel — Fullstack Developer &amp; AI/ML Engineer" />
+  <meta property="og:description" content="Clean interfaces, reliable systems, and AI-powered products. Explore selected projects, experience, and interactive demos." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://shivpatel.online" />
+  <meta property="og:url" content="https://shivpatel.fyi" />
+  <link rel="icon" href="./assets/favicon.ico" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Prevent theme flash before stylesheet paints (dark mode default) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sp-theme');
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
 
+  <!-- Google Fonts: Space Grotesk (display), Inter (body), JetBrains Mono (code/meta) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="mediaqueries.css" />
 </head>
-<body class="theme-dark">
+<body>
 
-  <!-- Scroll progress: a live signal bar -->
-  <div class="scanline" aria-hidden="true"><span id="progress"></span></div>
+  <!-- Skip link for keyboard and screen-reader users -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="Shiv Patel - home">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-name">SHIV<span class="brand-dot">.</span>PATEL</span>
-    </a>
-    <nav class="topnav" aria-label="Primary">
-      <a href="#work"><span class="idx">01</span> Work</a>
-      <a href="#about"><span class="idx">02</span> About</a>
-      <a href="#contact"><span class="idx">03</span> Contact</a>
-    </nav>
-    <div class="topmeta">
-      <span class="pulse-dot" aria-hidden="true"></span>
-      <time id="clock" class="clock" aria-label="Local time">--:--</time>
+  <!-- ===================== LOADING SCREEN ===================== -->
+  <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="loader-inner">
+      <div class="loader-mark" aria-hidden="true">
+        <span class="loader-ring"></span>
+        <span class="loader-core">SP</span>
+      </div>
+      <div class="loader-bar" aria-hidden="true">
+        <span id="loader-fill" class="loader-fill"></span>
+      </div>
+      <p class="loader-text"><span class="mono">INITIALIZING INTERFACE</span> <span id="loader-pct" class="mono">0%</span></p>
+    </div>
+  </div>
+
+  <!-- ===================== CUSTOM CURSOR (DESKTOP ONLY) ===================== -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ===================== SCROLL PROGRESS BAR ===================== -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Subtle fixed ambient background glow -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-violet"></span>
+    <span class="orb orb-cyan"></span>
+  </div>
+
+  <!-- ===================== STICKY NAVBAR ===================== -->
+  <header id="navbar" class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#hero" aria-label="Shiv Patel — Back to top">
+        <span class="brand-badge" aria-hidden="true">SP</span>
+        <span class="brand-text">Shiv<span class="accent-dot">.</span>Patel</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Command Menu trigger (Ctrl+K / Cmd+K) -->
+        <button id="cmd-trigger" class="icon-btn cmd-trigger" type="button" aria-label="Open command menu (Ctrl+K)" title="Command menu (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="cmd-label">Search</span>
+          <kbd class="kbd">⌘K</kbd>
+        </button>
+
+        <!-- Theme toggle (Dark / Light) -->
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to light mode" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <!-- Resume download CTA -->
+        <a class="btn btn-sm btn-outline nav-resume" href="./assets/ShivPatel.pdf" download="Shiv_Patel_Resume.pdf">
+          <span>Resume</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
+
+        <!-- Mobile hamburger toggle -->
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile slide-down drawer -->
+    <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#about" class="mobile-link">01 · About</a>
+        <a href="#skills" class="mobile-link">02 · Skills</a>
+        <a href="#projects" class="mobile-link">03 · Projects</a>
+        <a href="#experience" class="mobile-link">04 · Experience</a>
+        <a href="#contact" class="mobile-link">05 · Contact</a>
+        <div class="mobile-menu-footer">
+          <a class="btn btn-primary btn-full" href="./assets/ShivPatel.pdf" download="Shiv_Patel_Resume.pdf">Download Resume</a>
+          <button id="mobile-cmd-btn" class="btn btn-outline btn-full" type="button">Command Menu (Ctrl+K)</button>
+        </div>
+      </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main-content">
 
-    <!-- ===================== HERO ===================== -->
-    <section class="hero" aria-labelledby="hero-name">
+    <!-- ===================== 1. HERO ===================== -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <!-- Interactive Three.js WebGL Canvas -->
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <!-- Fallback shown automatically if WebGL is unavailable -->
+      <div id="hero-fallback" class="hero-fallback" aria-hidden="true" hidden>
+        <div class="fallback-orbit fallback-orbit-1"></div>
+        <div class="fallback-orbit fallback-orbit-2"></div>
+        <div class="fallback-core"></div>
+      </div>
+
       <div class="container hero-inner">
-        <p class="status" role="note">
-          <span class="status-live"><span class="pulse-dot"></span> Open to work</span>
-          <span class="sep">/</span>
-          <span>Hammond, LA</span>
-          <span class="sep">/</span>
-          <span>Southeastern alum</span>
-        </p>
-
-        <h1 id="hero-name" class="hero-name">
-          <span class="line" data-text="Shiv">Shiv</span>
-          <span class="line" data-text="Patel">Patel</span>
-        </h1>
-
-        <!-- Signature: live signal trace beneath the name -->
-        <div class="signal" aria-hidden="true">
-          <canvas id="wave"></canvas>
-        </div>
-
-        <div class="hero-grid">
-          <p class="hero-role">Fullstack&nbsp;Developer <span class="mid">·</span> AI&nbsp;/&nbsp;ML</p>
-          <p class="hero-copy">
-            I design clean interfaces and build the reliable systems behind them -
-            real-time signal pipelines, web platforms, and the infrastructure that keeps
-            them running.
+        <div class="hero-content">
+          <p class="hero-eyebrow hero-anim">
+            <span class="mono">HAMMOND, LA</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span class="mono">B.S. COMPUTER SCIENCE ’26</span>
           </p>
+
+          <h1 id="hero-title" class="hero-title hero-anim">
+            Shiv<br />
+            <span class="title-offset">Patel</span>
+          </h1>
+
+          <div class="hero-typing-row hero-anim">
+            <span class="mono typing-prefix">&gt;_</span>
+            <span id="typing-role" class="typing-role" aria-live="off">Fullstack Developer</span>
+            <span class="typing-caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-bio hero-anim">
+            I design clean, memorable interfaces and engineer the reliable cloud backends,
+            APIs, and real-time signal pipelines behind them — where craft meets performance.
+          </p>
+
+          <div class="hero-cta hero-anim">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            <a href="./assets/ShivPatel.pdf" download="Shiv_Patel_Resume.pdf" class="btn btn-ghost">
+              <span>Resume PDF</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </a>
+          </div>
         </div>
 
-        <div class="cta">
-          <a class="btn btn-primary" href="#work">
-            View work <span class="btn-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="btn" href="./assets/ShivPatel.pdf" target="_blank" rel="noopener">Résumé</a>
-          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        <!-- Subtle floating meta hint on desktop -->
+        <div class="hero-meta hero-anim">
+          <div class="hero-stat glass-mini">
+            <span class="stat-val">5+</span>
+            <span class="stat-label">Shipped Projects</span>
+          </div>
+          <div class="hero-stat glass-mini">
+            <span class="stat-val">50+</span>
+            <span class="stat-label">CS Guides Built</span>
+          </div>
+          <div class="hero-stat glass-mini">
+            <span class="stat-val">+40%</span>
+            <span class="stat-label">EEG Clarity Gain</span>
+          </div>
         </div>
       </div>
 
-      <a class="scroll-hint" href="#capabilities" aria-label="Scroll to content">
-        <span class="scroll-hint-line"></span>
-        <span class="scroll-hint-label">SCROLL</span>
+      <a href="#about" class="scroll-indicator" aria-label="Scroll down to About section">
+        <span class="scroll-mouse" aria-hidden="true"><span class="scroll-wheel"></span></span>
+        <span class="mono">SCROLL</span>
       </a>
     </section>
 
-    <!-- ===================== CAPABILITIES ===================== -->
-    <section id="capabilities" class="section band">
-      <div class="container">
-        <div class="cap-grid reveal">
-          <div class="cap">
-            <span class="cap-idx">A</span>
-            <h3>Interface &amp; UI/UX</h3>
-            <p>Clean, minimal layouts with a focus on typography, whitespace, and motion that guides rather than distracts.</p>
-          </div>
-          <div class="cap">
-            <span class="cap-idx">B</span>
-            <h3>Fullstack Engineering</h3>
-            <p>React / TypeScript on the front, Django &amp; Go on the back, Postgres underneath - shipped end to end.</p>
-          </div>
-          <div class="cap">
-            <span class="cap-idx">C</span>
-            <h3>AI/ML &amp; Signals</h3>
-            <p>Real-time signal processing, FFT analysis, and data pipelines that turn raw input into something usable.</p>
-          </div>
-          <div class="cap">
-            <span class="cap-idx">D</span>
-            <h3>Systems &amp; Infra</h3>
-            <p>Reliable services and distributed infrastructure - Docker, REST APIs, and Go-based back ends.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== WORK (merged) ===================== -->
-    <section id="work" class="section">
+    <!-- ===================== 2. ABOUT ===================== -->
+    <section id="about" class="section" aria-labelledby="about-heading">
       <div class="container">
         <header class="section-head reveal">
-          <span class="eyebrow"><span class="eyebrow-idx">01</span> Selected work</span>
-          <span class="head-line" aria-hidden="true"></span>
+          <span class="section-tag mono">01 / ABOUT ME</span>
+          <h2 id="about-heading" class="section-title">Engineering software that feels effortless.</h2>
+          <span class="section-rule" aria-hidden="true"></span>
         </header>
 
-        <div class="work-grid">
-          <article class="work-card reveal">
-            <a class="work-thumb" href="https://property-ops-data-hub.vercel.app/" target="_blank" rel="noopener" aria-label="PropertyOps live site">
-              <img src="./assets/propertyops.svg" alt="PropertyOps property-management platform" loading="lazy">
-              <span class="thumb-tag">LIVE</span>
-            </a>
-            <div class="work-copy">
-              <p class="card-meta"><span class="card-idx">01</span> Full-stack developer · Property management + AI</p>
-              <h3>PropertyOps</h3>
-              <p class="muted">
-                A full-stack property-management platform for tracking locations, users, and
-                operational data. Built secure REST APIs with ASP.NET Core, C#, Entity Framework
-                Core, and SQL Server - full CRUD, DTOs, validation, and auth. Integrated the
-                <strong>OpenAI API</strong> so the app answers questions and surfaces insights
-                straight from property data, with backend services that keep API requests and
-                secrets locked down.
-              </p>
-              <ul class="stack" aria-label="Tech stack">
-                <li>ASP.NET Core</li><li>C#</li><li>EF Core</li><li>SQL Server</li><li>OpenAI</li><li>REST</li>
-              </ul>
-              <div class="btn-row">
-                <a class="btn btn-sm" href="https://property-ops-data-hub.vercel.app/" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
+        <div class="about-grid">
+          <figure class="about-media glass-card reveal">
+            <div class="portrait-wrap">
+              <img src="./assets/pic.jpg" alt="Portrait of Shiv Patel standing in front of sunlit mountain peaks" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="about-caption">
+              <div>
+                <strong>Shiv Patel</strong>
+                <span class="mono">Southeastern Louisiana Univ.</span>
               </div>
-            </div>
-          </article>
-
-          <article class="work-card reveal">
-            <a class="work-thumb" href="https://github.com/CivPatel/Legacy-HistoricDistrict-Project" target="_blank" rel="noopener" aria-label="Historic Hammond District on GitHub">
-              <img src="./assets/HammondHistoricDistrict.jpg" alt="Historic Hammond District" loading="lazy">
-              <span class="thumb-tag">LIVE</span>
-            </a>
-            <div class="work-copy">
-              <p class="card-meta"><span class="card-idx">02</span> Product designer &amp; developer · Web platform + CMS</p>
-              <h3>Historic Hammond District</h3>
-              <p class="muted">
-                Design and engineering for a public site and admin CMS covering historic
-                properties, self-guided walking tours, and community events - built to be
-                easy for the city to maintain. Django on the back, React/TypeScript on the
-                front, Postgres underneath.
-              </p>
-              <ul class="stack" aria-label="Tech stack">
-                <li>Django</li><li>React / TS</li><li>Postgres</li>
-              </ul>
-              <div class="btn-row">
-                <a class="btn btn-sm" href="https://github.com/CivPatel/Legacy-HistoricDistrict-Project" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="work-card reveal">
-            <a class="work-thumb" href="#" aria-label="EEG Circuit project">
-              <img src="./assets/EEGCircuit.jpg" alt="EEG signal-processing circuit" loading="lazy">
-            </a>
-            <div class="work-copy">
-              <p class="card-meta"><span class="card-idx">03</span> Brain-wave detector · Hardware + DSP</p>
-              <h3>EEG Circuit</h3>
-              <p class="muted">
-                Designed and built an EEG/ECG circuit (AD620AN instrumentation amp,
-                TL084CN op-amps) to capture brain-wave and heart activity. A real-time
-                pipeline with noise-reduction filters and Python FFT analysis improved
-                signal clarity by <strong>40%</strong>, with live visualization in Processing.
-              </p>
-              <ul class="stack" aria-label="Tech stack">
-                <li>Python</li><li>FFT</li><li>Processing</li><li>Analog design</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="work-card reveal">
-            <a class="work-thumb" href="https://github.com/CivPatel/CMPS285-S24-S01-G02" target="_blank" rel="noopener" aria-label="Playback music player on GitHub">
-              <img src="./assets/Playback.jpg" alt="Playback music player interface" loading="lazy">
-            </a>
-            <div class="work-copy">
-              <p class="card-meta"><span class="card-idx">04</span> Lead developer · Streaming platform</p>
-              <h3>Playback - Music Player</h3>
-              <p class="muted">
-                Lead developer on a music &amp; podcast streaming platform. Built responsive
-                React interfaces on a Node / PHP backend supporting audio streaming and
-                auth for <strong>500+</strong> test users, with real-time notifications and
-                dynamic rendering that cut load times by <strong>~20%</strong>.
-              </p>
-              <ul class="stack" aria-label="Tech stack">
-                <li>React</li><li>Node.js</li><li>PHP</li><li>Auth</li>
-              </ul>
-              <div class="btn-row">
-                <a class="btn btn-sm" href="https://github.com/CivPatel/CMPS285-S24-S01-G02" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== ABOUT ===================== -->
-    <section id="about" class="section">
-      <div class="container">
-        <header class="section-head reveal">
-          <span class="eyebrow"><span class="eyebrow-idx">02</span> About</span>
-          <span class="head-line" aria-hidden="true"></span>
-        </header>
-
-        <div class="about reveal">
-          <figure class="about-pic">
-            <img src="./assets/pic.jpg" alt="Portrait of Shiv Patel" loading="lazy">
-            <figcaption>Shiv Patel</figcaption>
+              <span class="caption-badge mono">LA, USA</span>
+            </figcaption>
           </figure>
-          <div class="about-copy">
-            <p class="lead">
-              I'm Shiv. I graduated from Southeastern Louisiana University in December 2026
-              with a B.S. in Computer Science and a minor in Mathematics. I build clean UIs
-              and reliable systems with React/TypeScript, Python/Django, Go, and Postgres.
+
+          <div class="about-content">
+            <p class="about-lead reveal">
+              I’m Shiv — a <strong>B.S. Computer Science graduate</strong> (Minor in Mathematics) from
+              Southeastern Louisiana University who loves bridging thoughtful UI design with resilient
+              full-stack architecture.
             </p>
-            <p class="muted">
-              Right now I'm building the Historic Hammond District platform and exploring
-              distributed infrastructure in Go. I like problems that sit between design and
-              engineering - where how something feels matters as much as how it runs.
+            <p class="about-body reveal">
+              Currently, I engineer full-stack IoT features at <strong>eDelta Inc.</strong> across
+              Angular web portals, cross-platform mobile apps, and .NET/C# cloud APIs backed by SQL and
+              Cosmos DB. I also serve as a Teaching Assistant for <strong>The Energize Project</strong>,
+              mentoring students on algorithms, full-stack development, and systems thinking.
             </p>
-            <div class="stack-block">
-              <div class="stack-cat">
-                <span class="stack-label">Languages</span>
-                <ul class="stack" aria-label="Languages">
-                  <li>Python</li><li>TypeScript</li><li>JavaScript</li><li>C#</li>
-                  <li>Go</li><li>Java</li><li>PHP</li><li>SQL</li>
-                </ul>
-              </div>
-              <div class="stack-cat">
-                <span class="stack-label">Frontend</span>
-                <ul class="stack" aria-label="Frontend">
-                  <li>React</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li><li>Responsive UI</li>
-                </ul>
-              </div>
-              <div class="stack-cat">
-                <span class="stack-label">Backend</span>
-                <ul class="stack" aria-label="Backend">
-                  <li>Django</li><li>ASP.NET Core</li><li>Node.js</li><li>PHP</li><li>REST APIs</li>
-                </ul>
-              </div>
-              <div class="stack-cat">
-                <span class="stack-label">Data</span>
-                <ul class="stack" aria-label="Databases">
-                  <li>PostgreSQL</li><li>SQL Server</li><li>Entity Framework Core</li><li>SQLite</li>
-                </ul>
-              </div>
-              <div class="stack-cat">
-                <span class="stack-label">AI &amp; Signals</span>
-                <ul class="stack" aria-label="AI and signal processing">
-                  <li>OpenAI API</li><li>NumPy</li><li>SciPy</li><li>FFT / DSP</li><li>Processing</li>
-                </ul>
-              </div>
-              <div class="stack-cat">
-                <span class="stack-label">DevOps &amp; Tools</span>
-                <ul class="stack" aria-label="DevOps and tools">
-                  <li>Docker</li><li>Git</li><li>GitHub</li><li>Vercel</li><li>Linux</li>
-                </ul>
-              </div>
+            <p class="about-body reveal">
+              Whether I’m processing real-time EEG brainwaves with Python FFT, integrating AI workflows
+              securely into ASP.NET Core backends, or shipping polished React interfaces, I focus on
+              clarity, speed, and systems that last.
+            </p>
+
+            <div class="about-pillars reveal">
+              <article class="pillar glass-card">
+                <span class="pillar-num mono">01</span>
+                <h3>Full-Stack Systems</h3>
+                <p>React, TypeScript, Angular, ASP.NET Core, Django, Node.js, SQL &amp; NoSQL end to end.</p>
+              </article>
+              <article class="pillar glass-card">
+                <span class="pillar-num mono">02</span>
+                <h3>AI &amp; Signal Processing</h3>
+                <p>Secure OpenAI backend integrations, Python DSP/FFT pipelines, and live data visualization.</p>
+              </article>
+              <article class="pillar glass-card">
+                <span class="pillar-num mono">03</span>
+                <h3>Cloud &amp; DevOps</h3>
+                <p>Azure App Service, AWS, Docker, GitHub Actions CI/CD, and production security hardening.</p>
+              </article>
+            </div>
+
+            <div class="about-actions reveal">
+              <button type="button" class="btn btn-outline" id="open-chat-from-about">
+                <span>Ask my AI assistant about me</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </button>
+              <a href="./assets/ShivPatel.pdf" target="_blank" rel="noopener" class="btn btn-ghost">View Résumé ↗</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== CONTACT ===================== -->
-    <section id="contact" class="section">
+    <!-- ===================== 3. SKILLS (3D SPHERE + GRID) ===================== -->
+    <section id="skills" class="section section-alt" aria-labelledby="skills-heading">
       <div class="container">
-        <div class="contact reveal">
-          <p class="eyebrow"><span class="eyebrow-idx">03</span> Contact</p>
-          <h2 class="contact-head">Let's build something.</h2>
-          <p class="muted contact-sub">
-            Open to fullstack, AI/ML, and systems roles. Email is the fastest way to reach me.
-          </p>
-          <a class="mail" href="mailto:pshiv4255@gmail.com">
-            pshiv4255@gmail.com <span class="mail-arrow" aria-hidden="true">→</span>
-          </a>
-          <div class="contact-links">
-            <a href="https://www.linkedin.com/in/shiivpatell/" target="_blank" rel="noopener">LinkedIn</a>
-            <span class="dot" aria-hidden="true">·</span>
-            <a href="https://github.com/CivPatel" target="_blank" rel="noopener">GitHub</a>
-            <span class="dot" aria-hidden="true">·</span>
-            <a href="./assets/ShivPatel.pdf" target="_blank" rel="noopener">Résumé</a>
+        <header class="section-head reveal">
+          <span class="section-tag mono">02 / TECH STACK</span>
+          <h2 id="skills-heading" class="section-title">Interactive toolkit across the stack.</h2>
+          <p class="section-sub">Drag or hover the 3D sphere to orbit my technologies, filter by category, or switch to the structured grid view.</p>
+        </header>
+
+        <div class="skills-controls reveal">
+          <div class="filter-group" role="group" aria-label="Filter skills by category">
+            <button class="filter-pill is-active" type="button" data-skill-filter="all">All</button>
+            <button class="filter-pill" type="button" data-skill-filter="languages">Languages</button>
+            <button class="filter-pill" type="button" data-skill-filter="frameworks">Frameworks</button>
+            <button class="filter-pill" type="button" data-skill-filter="cloud">Cloud &amp; Data</button>
+            <button class="filter-pill" type="button" data-skill-filter="ai">AI &amp; Signals</button>
           </div>
+
+          <div class="view-toggle" role="group" aria-label="Switch skills view mode">
+            <button id="skills-mode-sphere" class="view-btn is-active" type="button" aria-pressed="true">3D Sphere</button>
+            <button id="skills-mode-grid" class="view-btn" type="button" aria-pressed="false">Grid</button>
+          </div>
+        </div>
+
+        <div class="skills-stage reveal">
+          <!-- Interactive 3D Fibonacci Tag Sphere -->
+          <div id="skills-sphere-wrap" class="skills-sphere-wrap">
+            <div class="sphere-glow" aria-hidden="true"></div>
+            <div id="skills-sphere" class="skills-sphere" aria-label="Interactive 3D sphere of Shiv Patel's technical skills"></div>
+            <p class="sphere-hint mono" aria-hidden="true">DRAG TO ROTATE · CLICK A SKILL TO INSPECT</p>
+            <div id="skill-spotlight" class="skill-spotlight glass-card" aria-live="polite">
+              <span class="mono spotlight-cat" id="spotlight-cat">LANGUAGE</span>
+              <strong id="spotlight-name">Select a technology</strong>
+              <p id="spotlight-desc">Click any orbiting node in the 3D sphere to see how I use it in production and projects.</p>
+            </div>
+          </div>
+
+          <!-- Accessible Structured Grid View (also used automatically on very narrow / reduced-motion toggle) -->
+          <div id="skills-grid-wrap" class="skills-grid-wrap" hidden></div>
         </div>
       </div>
     </section>
+
+    <!-- ===================== 4. PROJECTS ===================== -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag mono">03 / SELECTED WORK</span>
+          <h2 id="projects-heading" class="section-title">Featured projects &amp; builds.</h2>
+          <p class="section-sub">Hover cards for 3D depth tilt, filter by domain, or open any build for the full architectural breakdown.</p>
+        </header>
+
+        <div class="filter-group reveal" role="group" aria-label="Filter projects by category">
+          <button class="filter-pill is-active" type="button" data-project-filter="all">All Projects <span class="count mono">5</span></button>
+          <button class="filter-pill" type="button" data-project-filter="fullstack">Full-Stack</button>
+          <button class="filter-pill" type="button" data-project-filter="ai">AI / ML</button>
+          <button class="filter-pill" type="button" data-project-filter="mobile">Mobile</button>
+          <button class="filter-pill" type="button" data-project-filter="hardware">Hardware</button>
+        </div>
+
+        <!-- Rendered dynamically from script.js so cards, filters & detail modal share a single source of truth -->
+        <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. EXPERIENCE & EDUCATION TIMELINE ===================== -->
+    <section id="experience" class="section section-alt" aria-labelledby="experience-heading">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag mono">04 / JOURNEY</span>
+          <h2 id="experience-heading" class="section-title">Experience &amp; education.</h2>
+          <p class="section-sub">Industry engineering, computer science mentorship, and the academic foundation behind my work.</p>
+        </header>
+
+        <div class="timeline" id="timeline">
+          <!-- Static base track + GSAP ScrollTrigger animated progress line -->
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress" id="timeline-progress"></div>
+          </div>
+
+          <article class="timeline-item left reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card glass-card">
+              <div class="timeline-meta">
+                <span class="timeline-badge badge-exp mono">EXPERIENCE</span>
+                <span class="timeline-date mono">Aug 2026 – Present</span>
+              </div>
+              <h3>Software Development Intern</h3>
+              <p class="timeline-org">eDelta Inc. (Gutierrez Companies) · Mandeville, LA</p>
+              <ul class="timeline-bullets">
+                <li>Engineer and maintain full-stack features across a cloud IoT platform for smart HVAC condensate treatment, spanning three Angular web portals and cross-platform iOS/Android apps.</li>
+                <li>Implement and debug RESTful APIs in .NET / C#, persisting live device telemetry to both relational SQL and NoSQL (Cosmos DB) data stores.</li>
+                <li>Contribute to security hardening and framework/dependency upgrades on production systems serving commercial technicians and building operators.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">.NET / C#</span>
+                <span class="tag">Angular</span>
+                <span class="tag">SQL &amp; Cosmos DB</span>
+                <span class="tag">Cloud IoT</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item right reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card glass-card">
+              <div class="timeline-meta">
+                <span class="timeline-badge badge-exp mono">EXPERIENCE</span>
+                <span class="timeline-date mono">Apr 2026 – Present</span>
+              </div>
+              <h3>Teaching Assistant — The Energize Project</h3>
+              <p class="timeline-org">Southeastern Louisiana University · Hammond, LA</p>
+              <ul class="timeline-bullets">
+                <li>Authored 50+ in-depth CS guides covering sorting algorithms, linked lists, trees, hash tables, Big-O analysis, and OOP with annotated code and visual walkthroughs.</li>
+                <li>Led interactive labs where students built full-stack projects using React Native, Node.js, and MongoDB with Git workflows, code reviews, and testing.</li>
+                <li>Mentored students one-on-one and in small groups to strengthen pseudocode reasoning, debugging habits, and conceptual clarity for Praxis and course exams.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Algorithms</span>
+                <span class="tag">React Native</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Mentorship</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item left reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card glass-card">
+              <div class="timeline-meta">
+                <span class="timeline-badge badge-edu mono">EDUCATION</span>
+                <span class="timeline-date mono">Aug 2023 – Dec 2026</span>
+              </div>
+              <h3>B.S. in Computer Science, Minor in Mathematics</h3>
+              <p class="timeline-org">Southeastern Louisiana University · Hammond, LA</p>
+              <ul class="timeline-bullets">
+                <li>Focused on software engineering, database systems, algorithms, networking, and applied mathematics.</li>
+                <li>Built flagship capstone and research projects including Caffeinated Lions, Historic Hammond District, EEG Signal Processing, and Playback.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Data Structures</span>
+                <span class="tag">Databases</span>
+                <span class="tag">Software Eng.</span>
+                <span class="tag">Math Minor</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item right reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card glass-card">
+              <div class="timeline-meta">
+                <span class="timeline-badge badge-edu mono">EDUCATION</span>
+                <span class="timeline-date mono">Aug 2022 – May 2023</span>
+              </div>
+              <h3>Computer Science Coursework</h3>
+              <p class="timeline-org">Louisiana State University · Baton Rouge, LA</p>
+              <ul class="timeline-bullets">
+                <li>Completed foundational computer science, programming, and calculus coursework that set the stage for full-stack and systems engineering.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">CS Foundations</span>
+                <span class="tag">Calculus</span>
+                <span class="tag">Problem Solving</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. CONTACT (FORMSPREE + VALIDATION) ===================== -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag mono">05 / CONTACT</span>
+          <h2 id="contact-heading" class="section-title">Let’s build something remarkable.</h2>
+          <p class="section-sub">Open to full-stack, AI/ML, and systems engineering roles, freelance builds, and collaborations.</p>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-info glass-card reveal">
+            <h3>Start a conversation</h3>
+            <p class="muted">
+              Whether you have a role, project idea, or just want to talk engineering and design —
+              drop a message or reach out directly.
+            </p>
+
+            <div class="contact-direct">
+              <a href="mailto:pshiv4255@gmail.com" class="direct-item">
+                <span class="direct-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                </span>
+                <span>
+                  <span class="direct-label mono">EMAIL</span>
+                  <span class="direct-value">pshiv4255@gmail.com</span>
+                </span>
+              </a>
+
+              <button type="button" id="copy-email-btn" class="copy-chip" aria-label="Copy email address">
+                Copy
+              </button>
+            </div>
+
+            <div class="contact-direct">
+              <a href="https://www.linkedin.com/in/shiivpatell/" target="_blank" rel="noopener" class="direct-item">
+                <span class="direct-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </span>
+                <span>
+                  <span class="direct-label mono">LINKEDIN</span>
+                  <span class="direct-value">linkedin.com/in/shiivpatell</span>
+                </span>
+              </a>
+            </div>
+
+            <div class="contact-direct">
+              <a href="https://github.com/CivPatel" target="_blank" rel="noopener" class="direct-item">
+                <span class="direct-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                </span>
+                <span>
+                  <span class="direct-label mono">GITHUB</span>
+                  <span class="direct-value">github.com/CivPatel</span>
+                </span>
+              </a>
+            </div>
+
+            <div class="contact-meta">
+              <span class="mono">BASED IN: Hammond, LA</span>
+              <span class="mono">LOCAL TIME: <time id="local-time">--:--</time></span>
+            </div>
+          </div>
+
+          <!--
+            FORMSPREE SETUP:
+            1. Sign up free at https://formspree.io and create a new form.
+            2. Replace YOUR_FORM_ID below with your actual Formspree endpoint ID.
+          -->
+          <form id="contact-form" class="contact-form glass-card reveal" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+            <!-- Honeypot spam trap (invisible to humans, catches bots) -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="company-url">Leave blank</label>
+              <input type="text" id="company-url" name="_gotcha" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Your name" required minlength="2" autocomplete="name" aria-describedby="name-error" />
+                <span class="field-error" id="name-error" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="email">Email <span aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-describedby="email-error" />
+                <span class="field-error" id="email-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Engineering role, collaboration, or hello" />
+            </div>
+
+            <div class="field">
+              <label for="message">Message <span aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project, team, or timeline..." required minlength="12" aria-describedby="message-error"></textarea>
+              <div class="field-foot">
+                <span class="field-error" id="message-error" role="alert"></span>
+                <span id="char-count" class="char-count mono">0 / 1000</span>
+              </div>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary btn-full">
+              <span class="btn-label">Send Message</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="sitefoot">
-    <div class="container foot-inner">
-      <span class="foot-mark">SHIV<span class="brand-dot">.</span>PATEL</span>
-      <span class="muted">© 2025 - Designed &amp; built by Shiv Patel</span>
-      <a class="foot-top" href="#top">Back to top ↑</a>
+  <!-- ===================== 7. FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#hero" aria-label="Shiv Patel home">
+          <span class="brand-badge" aria-hidden="true">SP</span>
+          <span class="brand-text">Shiv<span class="accent-dot">.</span>Patel</span>
+        </a>
+        <p class="muted">Clean interfaces, reliable systems, and thoughtful software — built with HTML, CSS, JavaScript, Three.js &amp; GSAP.</p>
+      </div>
+
+      <div class="footer-socials" aria-label="Social links">
+        <a href="https://github.com/CivPatel" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/shiivpatell/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+        <a href="mailto:pshiv4255@gmail.com" class="social-link" aria-label="Email Shiv Patel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+        </a>
+        <a href="./assets/ShivPatel.pdf" download="Shiv_Patel_Resume.pdf" class="social-link" aria-label="Download Resume">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="mono muted">© 2026 Shiv Patel · shivpatel.fyi</p>
+      <p class="mono muted">Press <kbd class="kbd">Ctrl</kbd>+<kbd class="kbd">K</kbd> for quick commands</p>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- ===================== BACK TO TOP BUTTON ===================== -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg class="btt-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="btt-track" cx="22" cy="22" r="19" />
+      <circle id="btt-progress" class="btt-progress" cx="22" cy="22" r="19" />
+    </svg>
+    <svg class="btt-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- ===================== PROJECT DETAIL MODAL ===================== -->
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog glass-card" role="document">
+      <button type="button" class="modal-close icon-btn" id="modal-close" aria-label="Close project details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="modal-media">
+        <img id="modal-img" src="" alt="" />
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span id="modal-category" class="mono timeline-badge badge-exp"></span>
+          <span id="modal-date" class="mono muted"></span>
+        </div>
+        <h3 id="modal-title" class="modal-title"></h3>
+        <p id="modal-role" class="modal-role muted"></p>
+        <p id="modal-summary" class="modal-summary"></p>
+
+        <h4 class="modal-subhead mono">KEY HIGHLIGHTS</h4>
+        <ul id="modal-highlights" class="modal-list"></ul>
+
+        <h4 class="modal-subhead mono">TECH STACK</h4>
+        <div id="modal-stack" class="tag-row"></div>
+
+        <div class="modal-footer">
+          <div id="modal-links" class="modal-links"></div>
+          <div class="modal-nav-btns">
+            <button type="button" class="btn btn-sm btn-outline" id="modal-prev" aria-label="Previous project">← Prev</button>
+            <button type="button" class="btn btn-sm btn-outline" id="modal-next" aria-label="Next project">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== COMMAND PALETTE (CTRL+K) ===================== -->
+  <div id="cmd-palette" class="cmd-palette" role="dialog" aria-modal="true" aria-label="Command menu" aria-hidden="true">
+    <div class="cmd-backdrop" data-close-cmd></div>
+    <div class="cmd-dialog glass-card">
+      <div class="cmd-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="cmd-input" type="text" placeholder="Type a command, section, or project..." autocomplete="off" aria-label="Search commands" aria-controls="cmd-list" />
+        <kbd class="kbd">ESC</kbd>
+      </div>
+      <ul id="cmd-list" class="cmd-list" role="listbox"></ul>
+      <div class="cmd-foot mono">
+        <span><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> navigate</span>
+        <span><kbd class="kbd">↵</kbd> select</span>
+        <span><kbd class="kbd">ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== "ASK ABOUT ME" AI CHAT WIDGET ===================== -->
+  <div class="chat-widget" id="chat-widget">
+    <button id="chat-toggle" class="chat-fab" type="button" aria-label="Ask about Shiv Patel" aria-expanded="false" aria-controls="chat-panel">
+      <svg class="chat-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <svg class="chat-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+      <span class="chat-fab-label">Ask about me</span>
+    </button>
+
+    <section id="chat-panel" class="chat-panel glass-card" aria-label="Ask about Shiv Patel chat" aria-hidden="true">
+      <header class="chat-head">
+        <div>
+          <h3>Ask about Shiv</h3>
+          <p class="mono">Local keyword assistant · Instant answers</p>
+        </div>
+        <button id="chat-close" class="icon-btn" type="button" aria-label="Close chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </header>
+
+      <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+      <div class="chat-suggestions" aria-label="Suggested questions">
+        <button type="button" class="chip" data-prompt="What are Shiv's top skills?">Skills</button>
+        <button type="button" class="chip" data-prompt="Tell me about his projects">Projects</button>
+        <button type="button" class="chip" data-prompt="Where does he work right now?">Experience</button>
+        <button type="button" class="chip" data-prompt="How can I contact him?">Contact</button>
+        <button type="button" class="chip" data-prompt="How do I connect a real AI API?">AI Setup</button>
+      </div>
+
+      <form id="chat-form" class="chat-input-row">
+        <label for="chat-input" class="sr-only">Ask a question about Shiv Patel</label>
+        <input id="chat-input" type="text" placeholder="Ask about skills, projects, experience..." autocomplete="off" />
+        <button type="submit" class="chat-send" aria-label="Send question">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Toast notification for quick feedback (e.g. email copied) -->
+  <div id="toast" class="toast mono" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <!-- CDN Libraries: Three.js (r128 UMD) + GSAP 3.12.5 + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Main Application Script -->
+  <script src="script.js" defer></script>
 </body>
 </html>
