@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Shiv Patel — Portfolio Interactive Logic (Vanilla JS, Zero Build Step)
+   Shiv Patel - Portfolio Interactive Logic (Vanilla JS, Zero Build Step)
    Libraries (CDN): Three.js r128, GSAP 3.12.5 + ScrollTrigger
    ========================================================================== */
 
@@ -98,7 +98,7 @@
       badge: 'LIVE · AI',
       image: './assets/propertyops.svg',
       alt: 'PropertyOps full-stack property management platform interface',
-      summary: 'A full-stack property-management platform for tracking locations, users, and operational data — enhanced with a backend-secured OpenAI assistant that answers questions straight from live property records.',
+      summary: 'A full-stack property-management platform for tracking locations, users, and operational data - enhanced with a backend-secured OpenAI assistant that answers questions straight from live property records.',
       highlights: [
         'Engineered secure RESTful APIs using ASP.NET Core, C#, Entity Framework Core, and SQL Server with full CRUD, DTOs, validation, and authentication.',
         'Integrated the OpenAI API strictly through backend services to protect sensitive API keys and return grounded insights from property data.',
@@ -170,7 +170,7 @@
     },
     {
       id: 'playback',
-      title: 'Playback — Music Player',
+      title: 'Playback - Music Player',
       role: 'Lead Developer · Streaming Platform',
       date: '2024',
       category: 'fullstack',
@@ -195,7 +195,7 @@
   const QA_KNOWLEDGE = [
     {
       keywords: ['hello', 'hi', 'hey', 'greetings', 'who are you', 'what can you do'],
-      answer: "Hey! I'm Shiv's portfolio assistant (running locally via keyword matching — zero external API calls). Ask me about Shiv's skills, projects, current role at eDelta Inc., education, resume, contact info, or how to upgrade this chat to a real AI backend!"
+      answer: "Hey! I'm Shiv's portfolio assistant (running locally via keyword matching - zero external API calls). Ask me about Shiv's skills, projects, current role at eDelta Inc., education, resume, contact info, or how to upgrade this chat to a real AI backend!"
     },
     {
       keywords: ['about', 'bio', 'background', 'shiv', 'introduce', 'yourself', 'summary'],
@@ -207,7 +207,7 @@
     },
     {
       keywords: ['project', 'build', 'work', 'portfolio', 'made', 'app'],
-      answer: "Shiv's 5 featured projects are:\n1. PropertyOps — ASP.NET Core + SQL Server + OpenAI property platform (live site available)\n2. Caffeinated Lions — React web + Expo Android coffee ordering app on Azure & Stripe\n3. Historic Hammond District — Django + React/TS + Postgres civic platform & CMS\n4. EEG Circuit — AD620AN hardware + Python FFT pipeline (+40% clarity)\n5. Playback — React/Node/PHP music streaming app for 500+ test users\n\nClick any card in the Projects section for full details!"
+      answer: "Shiv's 5 featured projects are:\n1. PropertyOps - ASP.NET Core + SQL Server + OpenAI property platform (live site available)\n2. Caffeinated Lions - React web + Expo Android coffee ordering app on Azure & Stripe\n3. Historic Hammond District - Django + React/TS + Postgres civic platform & CMS\n4. EEG Circuit - AD620AN hardware + Python FFT pipeline (+40% clarity)\n5. Playback - React/Node/PHP music streaming app for 500+ test users\n\nClick any card in the Projects section for full details!"
     },
     {
       keywords: ['propertyops', 'property', 'openai'],
@@ -219,11 +219,11 @@
     },
     {
       keywords: ['hammond', 'historic', 'district', 'cms', 'django'],
-      answer: "Historic Hammond District is a public website and easy-to-maintain admin CMS covering local landmark properties, walking tours, and events — built with Django, React/TypeScript, and PostgreSQL. Repo: https://github.com/CivPatel/Legacy-HistoricDistrict-Project"
+      answer: "Historic Hammond District is a public website and easy-to-maintain admin CMS covering local landmark properties, walking tours, and events - built with Django, React/TypeScript, and PostgreSQL. Repo: https://github.com/CivPatel/Legacy-HistoricDistrict-Project"
     },
     {
       keywords: ['eeg', 'brain', 'circuit', 'fft', 'signal', 'hardware', 'arduino'],
-      answer: "The EEG Circuit project (Jan–May 2025) combines an analog EEG/ECG circuit (AD620AN amp, TL084CN op-amps, Arduino C/C++) with a Python FFT/DSP filtering pipeline (HPF, LPF, notch) and Processing visualization — improving EEG signal clarity by 40%."
+      answer: "The EEG Circuit project (Jan–May 2025) combines an analog EEG/ECG circuit (AD620AN amp, TL084CN op-amps, Arduino C/C++) with a Python FFT/DSP filtering pipeline (HPF, LPF, notch) and Processing visualization - improving EEG signal clarity by 40%."
     },
     {
       keywords: ['playback', 'music', 'podcast', 'streaming'],
@@ -231,7 +231,7 @@
     },
     {
       keywords: ['experience', 'job', 'intern', 'edelta', 'work right now', 'career', 'ta', 'teaching', 'energize'],
-      answer: "Current roles:\n• Software Development Intern at eDelta Inc. (Aug 2026 – Present): Full-stack features for a smart HVAC IoT platform across 3 Angular portals, iOS/Android apps, .NET/C# REST APIs, SQL & Cosmos DB.\n• Teaching Assistant — The Energize Project (Apr 2026 – Present): Authored 50+ CS guides and led React Native, Node.js & MongoDB labs."
+      answer: "Current roles:\n• Software Development Intern at eDelta Inc. (Aug 2026 – Present): Full-stack features for a smart HVAC IoT platform across 3 Angular portals, iOS/Android apps, .NET/C# REST APIs, SQL & Cosmos DB.\n• Teaching Assistant - The Energize Project (Apr 2026 – Present): Authored 50+ CS guides and led React Native, Node.js & MongoDB labs."
     },
     {
       keywords: ['education', 'degree', 'school', 'college', 'university', 'southeastern', 'lsu', 'graduate', 'major'],
@@ -243,7 +243,7 @@
     },
     {
       keywords: ['resume', 'cv', 'pdf', 'download'],
-      answer: "You can download Shiv's latest résumé PDF directly from the navbar button ('Resume'), the Hero section ('Resume PDF'), or the footer icon — it points to ./assets/ShivPatel.pdf."
+      answer: "You can download Shiv's latest résumé PDF directly from the navbar button ('Resume'), the Hero section ('Resume PDF'), or the footer icon - it points to ./assets/ShivPatel.pdf."
     },
     {
       keywords: ['ai api', 'real ai', 'backend', 'api key', 'openai', 'gemini', 'connect', 'upgrade', 'server'],
@@ -465,7 +465,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. LOCAL TIME CLOCK (Hammond, LA — Central Time)
+     6. LOCAL TIME CLOCK (Hammond, LA - Central Time)
      ------------------------------------------------------------------------ */
   function initClock() {
     const el = $('#local-time');
@@ -812,7 +812,7 @@
       btn.textContent = skill.name;
       btn.dataset.cat = skill.cat;
       btn.dataset.skillName = skill.name;
-      btn.setAttribute('aria-label', `${skill.name} — ${skill.label}`);
+      btn.setAttribute('aria-label', `${skill.name} - ${skill.label}`);
       btn.addEventListener('click', () => updateSpotlight(skill));
       sphereEl.appendChild(btn);
 
@@ -1317,7 +1317,7 @@
           submitBtn?.classList.remove('is-loading');
           showStatus(
             'success',
-            'Validation passed! Demo mode is active — replace YOUR_FORM_ID in index.html with your Formspree ID to receive real emails (or email pshiv4255@gmail.com directly).'
+            'Validation passed! Demo mode is active - replace YOUR_FORM_ID in index.html with your Formspree ID to receive real emails (or email pshiv4255@gmail.com directly).'
           );
           form.reset();
           if (charCount) charCount.textContent = `0 / ${maxChars}`;
@@ -1333,7 +1333,7 @@
         });
 
         if (res.ok) {
-          showStatus('success', "Thanks for reaching out! Your message was sent — I'll reply soon.");
+          showStatus('success', "Thanks for reaching out! Your message was sent - I'll reply soon.");
           form.reset();
           if (charCount) charCount.textContent = `0 / ${maxChars}`;
         } else {

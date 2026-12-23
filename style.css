@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Shiv Patel — Futuristic Portfolio Design System
+   Shiv Patel - Futuristic Portfolio Design System
    Palette: Deep navy background with electric violet & cyan accents
    Includes: Dark & Light themes, glassmorphism, fluid type, 320px+ responsive
    ========================================================================== */
@@ -622,15 +622,22 @@ p {
 }
 
 .brand-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  font-size: 0.85rem;
-  color: #fff;
-  background: var(--accent-grad);
-  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(34, 211, 238, 0.55);
+  background: var(--bg-alt);
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.32);
+}
+
+.brand-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
 }
 
 .accent-dot {
