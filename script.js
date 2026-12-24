@@ -122,6 +122,27 @@
 
   const PROJECTS = [
     {
+      id: 'inbrief',
+      title: 'InBrief',
+      role: 'Full-Stack & Mobile Developer · AI News Shorts App',
+      date: 'Aug 2026 - Dec 2026',
+      category: 'mobile',
+      categories: ['fullstack', 'mobile', 'ai'],
+      badge: 'MOBILE · AI',
+      image: './assets/inbrief.jpg',
+      alt: 'InBrief - swipeable 60-word neutral news shorts mobile app graphic',
+      summary: 'A swipeable mobile news app delivering neutral ~60-word AI-summarized briefs from trusted RSS feeds, always attributing and linking back to the original publisher.',
+      highlights: [
+        'Built an Expo / React Native iOS & Android app with a swipeable card feed, category tabs, anonymous personalization (My Feed), and a persistent Saved tab.',
+        'Engineered a Node.js / TypeScript + Express ingestion backend that parses RSS feeds, deduplicates stories, and calls the Anthropic API to write ~60-word neutral briefs strictly from headlines and RSS snippets.',
+        'Designed a recency + category-affinity ranking engine with 7-day decay, dual SQLite (local) / Postgres (production) DB adapters, Docker/Render deployment configs, and end-to-end tests.'
+      ],
+      stack: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Anthropic API'],
+      links: [
+        { label: 'GitHub', url: 'https://github.com/CivPatel/InBrief' }
+      ]
+    },
+    {
       id: 'propertyops',
       title: 'PropertyOps',
       role: 'Full-Stack Developer · Property Management + AI',
@@ -240,7 +261,11 @@
     },
     {
       keywords: ['project', 'build', 'work', 'portfolio', 'made', 'app'],
-      answer: "Shiv's 5 featured projects are:\n1. PropertyOps - ASP.NET Core + SQL Server + OpenAI property platform (live site available)\n2. Caffeinated Lions - React web + Expo Android coffee ordering app on Azure & Stripe\n3. Historic Hammond District - Django + React/TS + Postgres civic platform & CMS\n4. EEG Circuit - AD620AN hardware + Python FFT pipeline (+40% clarity)\n5. Playback - React/Node/PHP music streaming app for 500+ test users\n\nClick any card in the Projects section for full details!"
+      answer: "Shiv's 6 featured projects are:\n1. InBrief - Expo/React Native + Node/TypeScript + Anthropic API 60-word news shorts app\n2. PropertyOps - ASP.NET Core + SQL Server + OpenAI property platform (live site available)\n3. Caffeinated Lions - React web + Expo Android coffee ordering app on Azure & Stripe\n4. Historic Hammond District - Django + React/TS + Postgres civic platform & CMS\n5. EEG Circuit - AD620AN hardware + Python FFT pipeline (+40% clarity)\n6. Playback - React/Node/PHP music streaming app for 500+ test users\n\nClick any card in the Projects section for full details!"
+    },
+    {
+      keywords: ['inbrief', 'news', 'shorts', 'rss', 'anthropic', 'swipeable', 'brief'],
+      answer: "InBrief (Aug-Dec 2026) is a swipeable Expo / React Native news app backed by Node.js, TypeScript, Express, SQLite/PostgreSQL, and the Anthropic API. It summarizes RSS headlines and snippets into neutral ~60-word briefs with a personalized My Feed ranker, Saved tab, and direct links back to each publisher. Repo: https://github.com/CivPatel/InBrief"
     },
     {
       keywords: ['propertyops', 'property', 'openai'],
