@@ -57,34 +57,67 @@
      1. PORTFOLIO DATA (Single source of truth)
      ------------------------------------------------------------------------ */
   const SKILLS = [
-    { name: 'C#', cat: 'languages', label: 'Language', desc: 'Primary backend language for ASP.NET Core Web APIs, Entity Framework Core, and production IoT services at eDelta Inc.' },
-    { name: 'Python', cat: 'languages', label: 'Language', desc: 'Used for Django web backends, Flask services, real-time EEG FFT/DSP pipelines, and AI-assisted tooling.' },
-    { name: 'TypeScript', cat: 'languages', label: 'Language', desc: 'Type-safe frontend engineering for React and Angular applications with maintainable component contracts.' },
-    { name: 'JavaScript', cat: 'languages', label: 'Language', desc: 'Modern ES6+ interfaces, DOM animations, WebGL experiences, and Node.js server development.' },
-    { name: 'Java', cat: 'languages', label: 'Language', desc: 'Object-oriented programming, data structures, and algorithmic foundations taught and applied in coursework.' },
-    { name: 'C++', cat: 'languages', label: 'Language', desc: 'Systems fundamentals and Arduino microcontroller firmware for real-time EEG/ECG hardware capture.' },
-    { name: 'SQL', cat: 'languages', label: 'Language', desc: 'Schema design, indexing, relational modeling, and complex queries across SQL Server and PostgreSQL.' },
-    { name: 'HTML5 / CSS3', cat: 'languages', label: 'Language', desc: 'Semantic accessible markup, responsive fluid layouts, CSS custom properties, and motion choreography.' },
-    { name: 'React', cat: 'frameworks', label: 'Framework', desc: 'Modular web frontends powering Historic Hammond District, Caffeinated Lions, and Playback streaming.' },
-    { name: 'ASP.NET Core', cat: 'frameworks', label: 'Framework', desc: 'Secure RESTful APIs with DTOs, validation, auth, and OpenAI integration in PropertyOps and Caffeinated Lions.' },
-    { name: 'Angular', cat: 'frameworks', label: 'Framework', desc: 'Maintaining and shipping full-stack features across three commercial IoT web portals at eDelta Inc.' },
-    { name: 'Django', cat: 'frameworks', label: 'Framework', desc: 'City-friendly admin CMS and REST backend powering the Historic Hammond District platform.' },
-    { name: 'Node.js', cat: 'frameworks', label: 'Framework', desc: 'Backend APIs, real-time notifications, and lab mentorship stacks alongside MongoDB and React Native.' },
-    { name: 'React Native / Expo', cat: 'frameworks', label: 'Framework', desc: 'Cross-platform Android/iOS coffee ordering app for Caffeinated Lions and mobile teaching labs.' },
-    { name: 'Flask', cat: 'frameworks', label: 'Framework', desc: 'Lightweight Python APIs and rapid prototyping for data and AI-backed services.' },
-    { name: 'Azure', cat: 'cloud', label: 'Cloud & Data', desc: 'App Service, Azure SQL, and cloud deployment pipelines for Caffeinated Lions production testing.' },
-    { name: 'AWS', cat: 'cloud', label: 'Cloud & Data', desc: 'Experience across EC2, S3, RDS, and Lambda for scalable cloud hosting and serverless workflows.' },
-    { name: 'PostgreSQL', cat: 'cloud', label: 'Cloud & Data', desc: 'Relational database backing Django/React platforms with clean migrations and reliable querying.' },
-    { name: 'SQL Server', cat: 'cloud', label: 'Cloud & Data', desc: 'Enterprise relational persistence paired with Entity Framework Core for transactional web APIs.' },
-    { name: 'Cosmos DB', cat: 'cloud', label: 'Cloud & Data', desc: 'NoSQL telemetry storage for smart HVAC IoT devices at eDelta Inc.' },
-    { name: 'Docker', cat: 'cloud', label: 'Cloud & Data', desc: 'Containerized development and deployment environments for consistent builds across machines.' },
-    { name: 'GitHub Actions', cat: 'cloud', label: 'Cloud & Data', desc: 'Automated CI/CD testing and cloud deployment pipelines triggered on every push.' },
-    { name: 'OpenAI API', cat: 'ai', label: 'AI & Signals', desc: 'Backend-secured LLM integration in PropertyOps delivering contextual insights from operational data.' },
-    { name: 'FFT / DSP', cat: 'ai', label: 'AI & Signals', desc: 'High-pass, low-pass, and notch filtering plus frequency-domain analysis boosting EEG clarity by 40%.' },
-    { name: 'NumPy / SciPy', cat: 'ai', label: 'AI & Signals', desc: 'Scientific computing for post-processing biomedical signals, time-series analysis, and feature extraction.' },
-    { name: 'Processing', cat: 'ai', label: 'AI & Signals', desc: 'Live real-time visualization of brainwave waveforms and frequency spectra.' },
-    { name: 'Google Cloud', cat: 'cloud', label: 'Cloud & Data', desc: 'Cloud platform fundamentals, APIs, and modern deployment tooling.' },
-    { name: 'REST APIs', cat: 'frameworks', label: 'Architecture', desc: 'Clean resource modeling, DTO contracts, CORS policies, authentication, and error handling.' }
+    // Languages
+    { name: 'C#', cat: 'languages', label: 'Language', sphere: true, desc: 'Backend APIs, ASP.NET Core, Entity Framework Core, and production .NET services at eDelta Inc.' },
+    { name: 'Python', cat: 'languages', label: 'Language', sphere: true, desc: 'Web backends with Django and Flask, automation scripts, and AI-assisted tooling.' },
+    { name: 'Java', cat: 'languages', label: 'Language', sphere: true, desc: 'Object-oriented programming, data structures, and algorithms coursework and mentorship.' },
+    { name: 'C++', cat: 'languages', label: 'Language', sphere: true, desc: 'Core systems and programming fundamentals along with embedded project experience.' },
+    { name: 'JavaScript', cat: 'languages', label: 'Language', sphere: true, desc: 'Interactive web UIs, Node.js services, React, and modern ES6+ frontend development.' },
+    { name: 'Dart', cat: 'languages', label: 'Language', sphere: true, desc: 'Cross-platform mobile development powering Flutter iOS and Android applications.' },
+    { name: 'SQL', cat: 'languages', label: 'Language', sphere: true, desc: 'Relational queries, schema design, indexing, and data modeling across SQL Server, Azure SQL, and PostgreSQL.' },
+    { name: 'HTML5', cat: 'languages', label: 'Language', sphere: false, desc: 'Semantic, accessible markup for responsive modern web applications.' },
+    { name: 'CSS3', cat: 'languages', label: 'Language', sphere: false, desc: 'Responsive layouts, custom properties, animations, and clean UI/UX styling.' },
+
+    // Frontend & Mobile
+    { name: 'Flutter', cat: 'frontend', label: 'Frontend & Mobile', sphere: true, desc: 'Cross-platform iOS and Android apps built for the smart HVAC IoT platform at eDelta Inc.' },
+    { name: 'React', cat: 'frontend', label: 'Frontend & Mobile', sphere: true, desc: 'Component-driven web apps including Caffeinated Lions, Historic Hammond District, and Playback.' },
+    { name: 'React Native', cat: 'frontend', label: 'Frontend & Mobile', sphere: true, desc: 'Cross-platform mobile apps and interactive student labs in The Energize Project.' },
+    { name: 'Expo', cat: 'frontend', label: 'Frontend & Mobile', sphere: true, desc: 'Mobile build tooling and Android app delivery for the Caffeinated Lions ordering platform.' },
+    { name: 'Angular', cat: 'frontend', label: 'Frontend & Mobile', sphere: true, desc: 'Full-stack feature development across Angular web portals at eDelta Inc.' },
+    { name: 'Responsive Design', cat: 'frontend', label: 'Frontend & Mobile', sphere: false, desc: 'Fluid interfaces that adapt cleanly from 320px phones to wide desktop monitors.' },
+    { name: 'Cross-Platform (iOS/Android)', cat: 'frontend', label: 'Frontend & Mobile', sphere: false, desc: 'Single-codebase mobile delivery using Flutter, React Native, and Expo.' },
+
+    // Backend
+    { name: 'ASP.NET Core', cat: 'backend', label: 'Backend', sphere: true, desc: 'Secure RESTful APIs with DTOs, validation, auth, and OpenAI integration.' },
+    { name: '.NET', cat: 'backend', label: 'Backend', sphere: true, desc: 'Production backend services and API maintenance at eDelta Inc.' },
+    { name: 'EF Core', cat: 'backend', label: 'Backend', sphere: true, desc: 'Entity Framework Core ORM for SQL Server and Azure SQL data access.' },
+    { name: 'Node.js', cat: 'backend', label: 'Backend', sphere: true, desc: 'JavaScript server APIs, student coding labs, and full-stack web backends.' },
+    { name: 'Django', cat: 'backend', label: 'Backend', sphere: true, desc: 'Web backend and maintainable admin CMS powering Historic Hammond District.' },
+    { name: 'Flask', cat: 'backend', label: 'Backend', sphere: true, desc: 'Lightweight Python REST APIs and rapid service prototypes.' },
+    { name: 'RESTful APIs', cat: 'backend', label: 'Backend', sphere: true, desc: 'Clean resource design, validation, CORS configuration, and dependable error handling.' },
+    { name: 'Auth & Authorization', cat: 'backend', label: 'Backend', sphere: false, desc: 'User sign-up/login flows, protected routes, and secure backend access control.' },
+
+    // AI
+    { name: 'Generative AI', cat: 'ai', label: 'AI', sphere: true, desc: 'Adding practical generative AI capabilities directly into web and business workflows.' },
+    { name: 'LLM Integration', cat: 'ai', label: 'AI', sphere: true, desc: 'Connecting backend services safely to large language models with secrets kept server-side.' },
+    { name: 'OpenAI API', cat: 'ai', label: 'AI', sphere: true, desc: 'Backend-secured OpenAI integration in PropertyOps for Q&A over live property data.' },
+    { name: 'AI-Assisted Dev', cat: 'ai', label: 'AI', sphere: false, desc: 'Using AI coding tools thoughtfully to accelerate prototyping, refactoring, and debugging.' },
+
+    // Data
+    { name: 'SQL Server', cat: 'data', label: 'Data', sphere: true, desc: 'Relational persistence paired with C#/.NET and Entity Framework Core.' },
+    { name: 'Azure SQL', cat: 'data', label: 'Data', sphere: true, desc: 'Cloud-hosted relational database powering deployed web and mobile ordering flows.' },
+    { name: 'Cosmos DB', cat: 'data', label: 'Data', sphere: true, desc: 'NoSQL cloud database used for smart HVAC IoT data at eDelta Inc.' },
+    { name: 'MongoDB', cat: 'data', label: 'Data', sphere: true, desc: 'Document database used in Node.js and React Native teaching labs.' },
+    { name: 'Data Modeling', cat: 'data', label: 'Data', sphere: false, desc: 'Designing clean relational and NoSQL schemas built for maintainability and scale.' },
+
+    // Cloud & DevOps
+    { name: 'Azure App Service', cat: 'cloud', label: 'Cloud & DevOps', sphere: true, desc: 'Hosting ASP.NET Core Web APIs and configuring cloud environments for Caffeinated Lions.' },
+    { name: 'AWS', cat: 'cloud', label: 'Cloud & DevOps', sphere: true, desc: 'Experience across EC2, S3, RDS, and Lambda for cloud hosting and serverless workflows.' },
+    { name: 'Google Cloud', cat: 'cloud', label: 'Cloud & DevOps', sphere: true, desc: 'Cloud platform fundamentals, APIs, and modern deployment tooling.' },
+    { name: 'Docker', cat: 'cloud', label: 'Cloud & DevOps', sphere: true, desc: 'Containerized local and cloud environments for consistent builds and deployments.' },
+    { name: 'CI/CD', cat: 'cloud', label: 'Cloud & DevOps', sphere: false, desc: 'Automated build, test, and deployment pipelines for reliable releases.' },
+    { name: 'GitHub Actions', cat: 'cloud', label: 'Cloud & DevOps', sphere: true, desc: 'Automated cloud deployment workflows connected directly to GitHub repositories.' },
+    { name: 'Git', cat: 'cloud', label: 'Cloud & DevOps', sphere: false, desc: 'Branching workflows, pull requests, code reviews, and collaborative version control.' },
+
+    // Practices
+    { name: 'Full-Stack Dev', cat: 'practices', label: 'Practices', sphere: false, desc: 'Delivering features end to end across database, API, web portal, and mobile app.' },
+    { name: 'IoT', cat: 'practices', label: 'Practices', sphere: false, desc: 'Building web, mobile, and cloud API features for connected smart HVAC devices.' },
+    { name: 'Agile', cat: 'practices', label: 'Practices', sphere: false, desc: 'Iterative delivery, sprint collaboration, and responsive prioritization.' },
+    { name: 'Code Review', cat: 'practices', label: 'Practices', sphere: false, desc: 'Constructive PR reviews focused on readability, maintainability, and bugs.' },
+    { name: 'Testing', cat: 'practices', label: 'Practices', sphere: false, desc: 'Verifying API endpoints, user flows, and edge cases before shipping.' },
+    { name: 'Debugging', cat: 'practices', label: 'Practices', sphere: false, desc: 'Systematic root-cause analysis across frontend, mobile, API, and database layers.' },
+    { name: 'Security Hardening', cat: 'practices', label: 'Practices', sphere: false, desc: 'Protecting secrets server-side, dependency upgrades, and production security hygiene.' },
+    { name: 'UX/UI', cat: 'practices', label: 'Practices', sphere: false, desc: 'Clear layouts, strong contrast, accessibility, and interfaces people enjoy using.' }
   ];
 
   const PROJECTS = [
@@ -198,12 +231,12 @@
       answer: "Hey! I'm Shiv's portfolio assistant (running locally via keyword matching - zero external API calls). Ask me about Shiv's skills, projects, current role at eDelta Inc., education, resume, contact info, or how to upgrade this chat to a real AI backend!"
     },
     {
-      keywords: ['about', 'bio', 'background', 'shiv', 'introduce', 'yourself', 'summary'],
-      answer: "Shiv Patel is a full-stack developer and AI/ML engineer from Hammond, LA. He graduated from Southeastern Louisiana University (Dec 2026) with a B.S. in Computer Science and a Minor in Mathematics. He currently interns at eDelta Inc. building cloud IoT software and serves as a Teaching Assistant for The Energize Project."
+      keywords: ['about', 'bio', 'background', 'shiv', 'introduce', 'yourself', 'summary', 'headline'],
+      answer: "Full-Stack Developer | .NET, Angular, React, Flutter | AI Integration.\nI'm Shiv Patel, a Computer Science student (Math minor) at Southeastern Louisiana University. I build web and mobile apps with C#/.NET, Angular, React, and Flutter, and I like adding practical AI features."
     },
     {
-      keywords: ['skill', 'stack', 'tech', 'language', 'framework', 'tool', 'know', 'use', 'cloud'],
-      answer: "Shiv's core toolkit:\n• Languages: C#, Python, TypeScript, JavaScript, Java, C++, SQL, HTML/CSS\n• Frameworks: ASP.NET Core, React, Angular, Django, Node.js, Expo / React Native, Flask\n• Cloud & Data: Azure, AWS (EC2/S3/RDS/Lambda), GCP, SQL Server, PostgreSQL, Cosmos DB, Docker, GitHub Actions\n• AI & Signals: OpenAI API, NumPy, SciPy, FFT/DSP, Processing"
+      keywords: ['skill', 'stack', 'tech', 'language', 'framework', 'tool', 'know', 'use', 'cloud', 'flutter', 'dart', 'practices'],
+      answer: "Shiv's toolkit:\n• Languages: C#, Python, Java, C++, JavaScript, Dart, SQL, HTML5, CSS3\n• Frontend & Mobile: Flutter, React, React Native, Expo, Angular, Responsive Design, iOS/Android\n• Backend: ASP.NET Core, .NET, Entity Framework Core, Node.js, Django, Flask, RESTful APIs, Auth\n• AI: Generative AI, LLM Integration, OpenAI API, AI-Assisted Development\n• Data: SQL Server, Azure SQL, Cosmos DB (NoSQL), MongoDB, Data Modeling\n• Cloud & DevOps: Azure App Service, AWS (EC2, S3, RDS, Lambda), Google Cloud, Docker, CI/CD, GitHub Actions, Git\n• Practices: Full-Stack Dev, IoT, Agile, Code Review, Testing, Debugging, Security Hardening, UX/UI"
     },
     {
       keywords: ['project', 'build', 'work', 'portfolio', 'made', 'app'],
@@ -215,7 +248,7 @@
     },
     {
       keywords: ['caffeinated', 'coffee', 'lions', 'stripe', 'expo', 'mobile', 'android'],
-      answer: "Caffeinated Lions (Jan–Apr 2026) is a full-stack coffee ordering platform with a React web app, Expo/React Native Android app, and ASP.NET Core Web API deployed on Azure App Service & Azure SQL with GitHub Actions CI/CD and Stripe checkout."
+      answer: "Caffeinated Lions (Jan-Apr 2026) is a full-stack coffee ordering platform with a React web app, Expo/React Native Android app, and ASP.NET Core Web API deployed on Azure App Service & Azure SQL with GitHub Actions CI/CD and Stripe checkout."
     },
     {
       keywords: ['hammond', 'historic', 'district', 'cms', 'django'],
@@ -223,7 +256,7 @@
     },
     {
       keywords: ['eeg', 'brain', 'circuit', 'fft', 'signal', 'hardware', 'arduino'],
-      answer: "The EEG Circuit project (Jan–May 2025) combines an analog EEG/ECG circuit (AD620AN amp, TL084CN op-amps, Arduino C/C++) with a Python FFT/DSP filtering pipeline (HPF, LPF, notch) and Processing visualization - improving EEG signal clarity by 40%."
+      answer: "The EEG Circuit project (Jan-May 2025) combines an analog EEG/ECG circuit (AD620AN amp, TL084CN op-amps, Arduino C/C++) with a Python FFT/DSP filtering pipeline (HPF, LPF, notch) and Processing visualization - improving EEG signal clarity by 40%."
     },
     {
       keywords: ['playback', 'music', 'podcast', 'streaming'],
@@ -231,15 +264,15 @@
     },
     {
       keywords: ['experience', 'job', 'intern', 'edelta', 'work right now', 'career', 'ta', 'teaching', 'energize'],
-      answer: "Current roles:\n• Software Development Intern at eDelta Inc. (Aug 2026 – Present): Full-stack features for a smart HVAC IoT platform across 3 Angular portals, iOS/Android apps, .NET/C# REST APIs, SQL & Cosmos DB.\n• Teaching Assistant - The Energize Project (Apr 2026 – Present): Authored 50+ CS guides and led React Native, Node.js & MongoDB labs."
+      answer: "Experience:\n• Software Development Intern, eDelta Inc. (Aug 2026 - Present): Full-stack features for a smart HVAC IoT platform (Angular portals, Flutter iOS/Android apps, .NET APIs, SQL and Cosmos DB).\n• Teaching Assistant, The Energize Project (Apr 2026 - Dec 2026): 50+ learning materials, coding labs, and mentoring."
     },
     {
       keywords: ['education', 'degree', 'school', 'college', 'university', 'southeastern', 'lsu', 'graduate', 'major'],
-      answer: "Education:\n• Southeastern Louisiana University (Aug 2023 – Dec 2026): B.S. in Computer Science, Minor in Mathematics.\n• Louisiana State University (Aug 2022 – May 2023): Foundational Computer Science coursework."
+      answer: "Education:\n• Southeastern Louisiana University (Aug 2023 - Dec 2026): B.S. in Computer Science, Minor in Mathematics.\n• Louisiana State University (Aug 2022 - May 2023): Foundational Computer Science coursework."
     },
     {
       keywords: ['contact', 'email', 'reach', 'hire', 'linkedin', 'github', 'social', 'location', 'available', 'open'],
-      answer: "Shiv is open to full-stack, AI/ML, and systems roles!\n• Email: pshiv4255@gmail.com\n• LinkedIn: linkedin.com/in/shiivpatell\n• GitHub: github.com/CivPatel\n• Location: Hammond, LA\nYou can also use the validated Contact form right above the footer!"
+      answer: "Shiv is open to full-stack, mobile, and AI-integration roles!\n• Email: pshiv4255@gmail.com\n• LinkedIn: linkedin.com/in/shiivpatell\n• GitHub: github.com/CivPatel\n• Location: Hammond, LA\nYou can also use the validated Contact form right above the footer!"
     },
     {
       keywords: ['resume', 'cv', 'pdf', 'download'],
@@ -494,10 +527,10 @@
     if (!el) return;
 
     const roles = [
-      'Fullstack Developer',
-      'AI / ML Engineer',
-      'Cloud & IoT Builder',
-      'UI-Focused Engineer'
+      'Full-Stack Developer',
+      '.NET & Angular Developer',
+      'React & Flutter Builder',
+      'AI Integration Developer'
     ];
 
     if (prefersReducedMotion) {
@@ -801,31 +834,43 @@
     };
 
     // Fibonacci sphere distribution for even 3D placement
-    const nodes = SKILLS.map((skill, i) => {
-      const k = -1 + (2 * (i + 1) - 1) / SKILLS.length;
-      const phi = Math.acos(k);
-      const theta = Math.sqrt(SKILLS.length * Math.PI) * phi;
+    let nodes = [];
+    const buildSphere = () => {
+      const items = activeFilter === 'all'
+        ? SKILLS.filter((s) => s.sphere)
+        : SKILLS.filter((s) => s.cat === activeFilter);
+      sphereEl.innerHTML = '';
+      nodes = items.map((skill, i) => {
+        const k = items.length > 1 ? -1 + (2 * (i + 1) - 1) / items.length : 0;
+        const phi = Math.acos(k);
+        const theta = Math.sqrt(Math.max(1, items.length) * Math.PI) * phi;
 
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'sphere-tag';
-      btn.textContent = skill.name;
-      btn.dataset.cat = skill.cat;
-      btn.dataset.skillName = skill.name;
-      btn.setAttribute('aria-label', `${skill.name} - ${skill.label}`);
-      btn.addEventListener('click', () => updateSpotlight(skill));
-      sphereEl.appendChild(btn);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sphere-tag';
+        btn.textContent = skill.name;
+        btn.dataset.cat = skill.cat;
+        btn.dataset.skillName = skill.name;
+        btn.setAttribute('aria-label', `${skill.name} - ${skill.label}`);
+        btn.addEventListener('click', () => updateSpotlight(skill));
+        sphereEl.appendChild(btn);
 
-      return {
-        skill,
-        el: btn,
-        x: Math.sin(phi) * Math.cos(theta),
-        y: Math.sin(phi) * Math.sin(theta),
-        z: Math.cos(phi)
-      };
-    });
+        return {
+          skill,
+          el: btn,
+          x: Math.sin(phi) * Math.cos(theta),
+          y: Math.sin(phi) * Math.sin(theta),
+          z: Math.cos(phi)
+        };
+      });
+      if (items.length && !items.some((s) => s.name === selectedSkill?.name)) {
+        updateSpotlight(items[0]);
+      } else if (selectedSkill) {
+        updateSpotlight(selectedSkill);
+      }
+    };
 
-    updateSpotlight(selectedSkill);
+    buildSphere();
     renderGrid();
 
     // Sphere rotation state
@@ -932,10 +977,8 @@
       pill.addEventListener('click', () => {
         activeFilter = pill.dataset.skillFilter;
         $$('[data-skill-filter]').forEach((p) => p.classList.toggle('is-active', p === pill));
-        nodes.forEach((n) => {
-          const match = activeFilter === 'all' || n.skill.cat === activeFilter;
-          n.el.classList.toggle('is-dimmed', !match);
-        });
+        buildSphere();
+        project();
         renderGrid();
       });
     });
