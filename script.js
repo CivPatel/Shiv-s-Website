@@ -263,8 +263,8 @@
       answer: "Playback is a music & podcast streaming platform where Shiv was Lead Developer. Built with React, Node.js, and PHP, it supported audio playback and auth for 500+ test users and cut page load times by ~20%."
     },
     {
-      keywords: ['experience', 'job', 'intern', 'edelta', 'work right now', 'career', 'ta', 'teaching', 'energize'],
-      answer: "Experience:\n• Software Development Intern, eDelta Inc. (Aug 2026 - Present): Full-stack features for a smart HVAC IoT platform (Angular portals, Flutter iOS/Android apps, .NET APIs, SQL and Cosmos DB).\n• Teaching Assistant, The Energize Project (Apr 2026 - Dec 2026): 50+ learning materials, coding labs, and mentoring."
+      keywords: ['experience', 'job', 'intern', 'full-time', 'full time', 'edelta', 'work right now', 'career', 'ta', 'teaching', 'energize'],
+      answer: "Experience:\n• Software Developer (Full-Time), eDelta Inc. (Starting Jan 2027): Returning full-time to build and scale web, mobile, and API features across the smart HVAC IoT platform.\n• Software Development Intern, eDelta Inc. (Aug 2026 - Dec 2026): Full-stack features for a smart HVAC IoT platform (Angular portals, Flutter iOS/Android apps, .NET APIs, SQL and Cosmos DB).\n• Teaching Assistant, The Energize Project (Apr 2026 - Dec 2026): 50+ learning materials, coding labs, and mentoring."
     },
     {
       keywords: ['education', 'degree', 'school', 'college', 'university', 'southeastern', 'lsu', 'graduate', 'major'],
