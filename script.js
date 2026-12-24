@@ -125,7 +125,7 @@
       id: 'inbrief',
       title: 'InBrief',
       role: 'Full-Stack & Mobile Developer · AI News Shorts App',
-      date: 'Aug 2026 - Dec 2026',
+      date: '',
       category: 'mobile',
       categories: ['fullstack', 'mobile', 'ai'],
       badge: 'MOBILE · AI',
@@ -265,7 +265,7 @@
     },
     {
       keywords: ['inbrief', 'news', 'shorts', 'rss', 'anthropic', 'swipeable', 'brief'],
-      answer: "InBrief (Aug-Dec 2026) is a swipeable Expo / React Native news app backed by Node.js, TypeScript, Express, SQLite/PostgreSQL, and the Anthropic API. It summarizes RSS headlines and snippets into neutral ~60-word briefs with a personalized My Feed ranker, Saved tab, and direct links back to each publisher. Live demo: https://inbrief-api.onrender.com/"
+      answer: "InBrief is a swipeable Expo / React Native news app backed by Node.js, TypeScript, Express, SQLite/PostgreSQL, and the Anthropic API. It summarizes RSS headlines and snippets into neutral ~60-word briefs with a personalized My Feed ranker, Saved tab, and direct links back to each publisher. Live demo: https://inbrief-api.onrender.com/"
     },
     {
       keywords: ['propertyops', 'property', 'openai'],
@@ -1086,7 +1086,9 @@
       $('#modal-img').src = p.image;
       $('#modal-img').alt = p.alt;
       $('#modal-category').textContent = p.badge;
-      $('#modal-date').textContent = p.date;
+      const modalDate = $('#modal-date');
+      modalDate.textContent = p.date || '';
+      modalDate.hidden = !p.date;
       $('#modal-title').textContent = p.title;
       $('#modal-role').textContent = p.role;
       $('#modal-summary').textContent = p.summary;
@@ -1161,9 +1163,12 @@
         meta.className = 'project-meta mono';
         const num = document.createElement('span');
         num.textContent = `0${idx + 1}`;
-        const date = document.createElement('span');
-        date.textContent = p.date;
-        meta.append(num, date);
+        meta.append(num);
+        if (p.date) {
+          const date = document.createElement('span');
+          date.textContent = p.date;
+          meta.append(date);
+        }
 
         const title = document.createElement('h3');
         title.textContent = p.title;
