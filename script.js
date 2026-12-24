@@ -139,7 +139,7 @@
       ],
       stack: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Anthropic API'],
       links: [
-        { label: 'GitHub', url: 'https://github.com/CivPatel/InBrief' }
+        { label: 'Live Demo', url: 'https://inbrief-api.onrender.com/' }
       ]
     },
     {
@@ -265,7 +265,7 @@
     },
     {
       keywords: ['inbrief', 'news', 'shorts', 'rss', 'anthropic', 'swipeable', 'brief'],
-      answer: "InBrief (Aug-Dec 2026) is a swipeable Expo / React Native news app backed by Node.js, TypeScript, Express, SQLite/PostgreSQL, and the Anthropic API. It summarizes RSS headlines and snippets into neutral ~60-word briefs with a personalized My Feed ranker, Saved tab, and direct links back to each publisher. Repo: https://github.com/CivPatel/InBrief"
+      answer: "InBrief (Aug-Dec 2026) is a swipeable Expo / React Native news app backed by Node.js, TypeScript, Express, SQLite/PostgreSQL, and the Anthropic API. It summarizes RSS headlines and snippets into neutral ~60-word briefs with a personalized My Feed ranker, Saved tab, and direct links back to each publisher. Live demo: https://inbrief-api.onrender.com/"
     },
     {
       keywords: ['propertyops', 'property', 'openai'],
